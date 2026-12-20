@@ -267,6 +267,23 @@
                     app:icon="@drawable/ic_outline_open_in_new_24"
                     app:iconPadding="16dp" />
 
+                <TextView
+                    style="@style/TerminalTutorialText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/adb_pairing_overlay_hint" />
+
+                <Button
+                    android:id="@+id/accessibility_options"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="-8dp"
+                    android:text="@string/adb_pairing_accessibility_settings"
+                    app:icon="@drawable/ic_outline_open_in_new_24"
+                    app:iconPadding="16dp" />
+
             </LinearLayout>
 
         </LinearLayout>

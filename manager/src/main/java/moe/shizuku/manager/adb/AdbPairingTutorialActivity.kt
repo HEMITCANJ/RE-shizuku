@@ -64,6 +64,14 @@ class AdbPairingTutorialActivity : AppBarActivity() {
                 } catch (e: ActivityNotFoundException) {
                 }
             }
+
+            accessibilityOptions.setOnClickListener {
+                val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                try {
+                    context.startActivity(intent)
+                } catch (e: ActivityNotFoundException) {
+                }
+            }
         }
     }
 

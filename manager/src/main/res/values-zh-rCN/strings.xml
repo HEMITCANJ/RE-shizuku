@@ -65,10 +65,15 @@
     <string name="dialog_stop_message">Shizuku 服务将被停止。</string>
     <string name="paring_code_is_wrong">配对码错误。</string>
     <string name="cannot_connect_port">无法连接至无线调试服务。</string>
-    <string name="adb_pairing_requires_multi_window">请先进入分屏（多窗口）模式。</string>
+    <string name="adb_pairing_requires_multi_window">请授予 Shizuku 悬浮窗权限，或使用分屏模式。</string>
     <string name="adb_error_key_store">无法为无线调试生成密钥。\n这可能是因为此设备上的 KeyStore 机制已损坏。</string>
     <string name="adb_pair_required">请先进行配对步骤。</string>
-    <string name="adb_pairing_requires_multi_window_reason">系统要求配对对话框始终可见，使用分屏模式是使此应用和系统对话框同时可见的唯一方法。</string>
+    <string name="adb_pairing_requires_multi_window_reason">系统配对码显示时，Shizuku 可以缩为小窗保持可见。如果无法授予悬浮窗权限，请使用分屏模式。</string>
+    <string name="adb_pairing_accessibility_service_label">读取无线调试配对码</string>
+    <string name="adb_pairing_accessibility_service_description">读取无线调试系统配对窗口显示的六位配对码。</string>
+    <string name="adb_pairing_accessibility_settings">无障碍设置</string>
+    <string name="overlay_permission">授予悬浮窗权限</string>
+    <string name="adb_pairing_overlay_hint">若要让小窗在开发者选项中显示，请允许 Shizuku 显示在其他应用上层；若系统提供“允许应用重叠在设置”，也请在开发者选项中启用。</string>
     <string name="dialog_adb_discovery">正在搜索无线调试服务</string>
     <string name="dialog_adb_discovery_message">请在“开发者选项”中启用“无线调试”功能。当网络变化时“无线调试”会被自动禁用。
 \n
