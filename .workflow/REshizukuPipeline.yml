@@ -1,0 +1,81 @@
+version: '1.0'
+name: reshizuku-apk
+displayName: REshizuku APK
+
+triggers:
+  push:
+    branches:
+      precise:
+        - develop
+
+stages:
+  - stage:
+      name: build
+      displayName: 构建 REshizuku APK
+      strategy: naturally
+      trigger: auto
+      steps:
+        - step: build@gradle
+          name: build_reshizuku_apk
+          displayName: 构建 Release APK
+          jdkVersion: '17'
+          gradleVersion: '4.4'
+          commands:
+            - |
+              set -eu
+              mkdir -p "$HOME/reshizuku-ci/jdk21"
+              curl -fL --retry 3 \
+                'https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse' \
+                -o "$HOME/reshizuku-ci/jdk21.tar.gz"
+              tar -xzf "$HOME/reshizuku-ci/jdk21.tar.gz" \
+                -C "$HOME/reshizuku-ci/jdk21" --strip-components=1
+              export JAVA_HOME="$HOME/reshizuku-ci/jdk21"
+              export PATH="$JAVA_HOME/bin:$PATH"
+              java -version
+
+              # Install the SDK/NDK/CMake versions declared by the project.
+              SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
+              export ANDROID_HOME="$SDK_ROOT"
+              export ANDROID_SDK_ROOT="$SDK_ROOT"
+              SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+              if [ ! -x "$SDKMANAGER" ]; then
+                mkdir -p "$SDK_ROOT/cmdline-tools"
+                curl -fsSL \
+                  https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip \
+                  -o /tmp/android-commandlinetools.zip
+                unzip -q /tmp/android-commandlinetools.zip -d "$SDK_ROOT/cmdline-tools"
+                mv "$SDK_ROOT/cmdline-tools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
+                SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+              fi
+              yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null
+              "$SDKMANAGER" --sdk_root="$SDK_ROOT" \
+                'platform-tools' \
+                'platforms;android-36' \
+                'build-tools;36.0.0' \
+                'ndk;29.0.13113456' \
+                'cmake;3.31.0'
+
+              if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+                git fetch --unshallow || echo 'Warning: keeping shallow history for version metadata.'
+              fi
+              git submodule sync --recursive
+              git submodule update --init --recursive
+              chmod +x ./gradlew
+              ./gradlew --no-daemon :manager:assembleRelease
+
+              APK_PATH="$(find manager/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
+              test -n "$APK_PATH"
+              mkdir -p build-artifacts
+              cp "$APK_PATH" build-artifacts/REshizuku.apk
+          artifacts:
+            - name: REshizuku_APK
+              path:
+                - ./build-artifacts
+
+        - step: publish@general_artifacts
+          name: publish_reshizuku_apk
+          displayName: 发布 REshizuku APK 制品
+          dependArtifact: REshizuku_APK
+          artifactRepository: default
+          artifactName: REshizuku
+          dependsOn: build_reshizuku_apk
