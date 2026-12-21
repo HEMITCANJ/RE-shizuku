@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="notification">#3F51B5</color>
+    <!-- Miuix-inspired neutral surfaces with a restrained indigo accent. -->
+    <color name="notification">#536DCE</color>
 
-    <color name="app_color_light">#3F51B5</color>
-    <color name="app_color_dark">#B1B8DF</color>
+    <color name="app_color_light">#536DCE</color>
+    <color name="app_color_dark">#AEBBFF</color>
 </resources>
