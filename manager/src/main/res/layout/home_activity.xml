@@ -1,20 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rikka.widget.borderview.BorderRecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@android:id/list"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_marginStart="@dimen/rd_activity_horizontal_margin"
-    android:layout_marginEnd="@dimen/rd_activity_horizontal_margin"
-    android:clipToPadding="false"
-    android:paddingStart="@dimen/home_padding"
     android:paddingTop="?actionBarSize"
-    android:paddingEnd="@dimen/home_padding"
-    android:scrollbarStyle="insideOverlay"
-    android:scrollbars="vertical"
-    app:borderBottomVisibility="never"
-    app:borderTopDrawable="@null"
-    app:borderTopVisibility="whenTop"
-    app:fitsSystemWindowsInsets="bottom|top"
-    app:layoutManager="@string/main_layout_manager"
-    app:spanCount="2" />
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="24dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="10dp"
+        android:paddingBottom="14dp">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/home_brand_icon_background"
+            android:contentDescription="@null"
+            android:padding="8dp"
+            android:src="@drawable/ic_system_icon"
+            android:tint="?colorOnPrimaryContainer" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/app_name"
+                android:textColor="?android:textColorPrimary"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/home_dashboard_subtitle"
+                android:textColor="?android:textColorSecondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@android:id/list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="20dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp"
+        android:scrollbarStyle="insideOverlay"
+        android:scrollbars="vertical"
+        app:fitsSystemWindowsInsets="bottom"
+        app:layoutManager="@string/main_layout_manager"
+        tools:listitem="@layout/home_item_container" />
+
+</LinearLayout>
