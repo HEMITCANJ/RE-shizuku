@@ -71,6 +71,7 @@ class AdbPairingService : Service() {
     private var adbMdns: AdbMdns? = null
     private var pairingPort = -1
     private var pairingCode = ""
+    private var pairingInProgress = false
     private val pairingPreferences by unsafeLazy {
         getSharedPreferences(keypadPreferences, Context.MODE_PRIVATE)
     }
@@ -82,8 +83,6 @@ class AdbPairingService : Service() {
         pairingPort = port
         pairingCode = ""
 
-        // Since the service could be killed before user finishing input,
-        // we need to put the port into Intent
         val notification = createInputNotification(port)
 
         getSystemService(NotificationManager::class.java).notify(notificationId, notification)
@@ -117,24 +116,32 @@ class AdbPairingService : Service() {
             digitAction -> {
                 val port = intent.getIntExtra(portKey, -1)
                 val digit = intent.getIntExtra(digitKey, -1)
-                if (port > 0 && port == pairingPort && digit in 0..9) {
+                if (port <= 0 || port != pairingPort || digit !in 0..9) {
+                    currentNotification(startId)
+                } else {
                     if (pairingCode.length < 6) pairingCode += digit
                     savePairingInput()
+                    inputNotification()
                 }
-                inputNotification()
             }
             backspaceAction -> {
                 val port = intent.getIntExtra(portKey, -1)
-                if (port > 0 && port == pairingPort) {
+                if (port <= 0 || port != pairingPort) {
+                    currentNotification(startId)
+                } else {
                     pairingCode = pairingCode.dropLast(1)
                     savePairingInput()
+                    inputNotification()
                 }
-                inputNotification()
             }
             confirmAction -> {
                 val port = intent.getIntExtra(portKey, -1)
-                if (port > 0 && port == pairingPort && pairingCode.matches(Regex("\\d{6}"))) {
-                    onInput(pairingCode, pairingPort)
+                if (port <= 0 || port != pairingPort) {
+                    currentNotification(startId)
+                } else if (pairingCode.matches(Regex("\\d{6}"))) {
+                    val code = pairingCode
+                    clearPairingInput()
+                    onInput(code, port)
                 } else {
                     inputNotification(incomplete = true)
                 }
@@ -183,11 +190,14 @@ class AdbPairingService : Service() {
     }
 
     private fun onStart(): Notification {
+        pairingInProgress = false
+        clearPairingInput()
         startSearch()
         return searchingNotification
     }
 
     private fun onInput(code: String, port: Int): Notification {
+        pairingInProgress = true
         GlobalScope.launch(Dispatchers.IO) {
             val host = "127.0.0.1"
 
@@ -195,6 +205,7 @@ class AdbPairingService : Service() {
                 AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku")
             } catch (e: Throwable) {
                 e.printStackTrace()
+                handleResult(false, e)
                 return@launch
             }
 
@@ -211,6 +222,7 @@ class AdbPairingService : Service() {
     }
 
     private fun handleResult(success: Boolean, exception: Throwable?) {
+        pairingInProgress = false
         stopForeground(STOP_FOREGROUND_REMOVE)
 
         val title: String
@@ -340,6 +352,16 @@ class AdbPairingService : Service() {
             .setContentText(display)
             .setCustomBigContentView(codeView)
             .build()
+    }
+
+    private fun currentNotification(startId: Int): Notification? = when {
+        pairingPort > 0 -> inputNotification()
+        pairingInProgress -> workingNotification
+        started -> searchingNotification
+        else -> {
+            stopSelf(startId)
+            null
+        }
     }
 
     private fun savePairingInput() {
