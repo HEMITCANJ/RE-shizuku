@@ -31,6 +31,8 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
 
       - name: Configure release signing
         if: github.ref == 'refs/heads/master'
@@ -78,7 +80,18 @@ jobs:
       - name: Build APK
         run: |
           printf '\nandroid.sdk.channel=3\n' >> gradle.properties
-          ./gradlew ":manager:assemble${BUILD_VARIANT^}" --build-cache
+          for attempt in 1 2 3; do
+            if ./gradlew ":manager:assemble${BUILD_VARIANT^}" --build-cache; then
+              exit 0
+            fi
+            if [[ "$attempt" -lt 3 ]]; then
+              delay=$((attempt * 30))
+              echo "Gradle build failed; retrying in ${delay}s (attempt $((attempt + 1))/3)."
+              sleep "$delay"
+            fi
+          done
+          echo '::error::Gradle build failed after 3 attempts.'
+          exit 1
 
       - name: Collect REshizuku APK
         id: apk
