@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="notification_keypad_surface">#FFF5F5F5</color>
+    <color name="notification_keypad_key">#FFFFFFFF</color>
+    <color name="notification_keypad_primary">#FF536DCE</color>
+    <color name="notification_keypad_text">#FF202124</color>
+    <color name="notification_keypad_secondary_text">#FF666666</color>
+    <color name="notification_keypad_ripple">#1F536DCE</color>
+    <color name="notification_keypad_primary_ripple">#33FFFFFF</color>
+
+    <style name="PairingKey">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">2dp</item>
+        <item name="android:background">@drawable/notification_keypad_key</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/notification_keypad_text</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="PairingKey.Primary" parent="PairingKey">
+        <item name="android:background">@drawable/notification_keypad_key_primary</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+</resources>

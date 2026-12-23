@@ -112,6 +112,9 @@
     <string name="adb_pairing_tutorial_content_finish">返回到 Shizuku 并启动 Shizuku。</string>
     <string name="notification_channel_adb_pairing">无线调试配对</string>
     <string name="notification_adb_pairing_input_paring_code">输入配对码</string>
+    <string name="notification_adb_pairing_code_incomplete">请先输入完整的 6 位配对码</string>
+    <string name="notification_adb_pairing_keypad_backspace">退格</string>
+    <string name="notification_adb_pairing_keypad_confirm">确定</string>
     <string name="notification_adb_pairing_searching_for_service_title">正在搜索配对服务</string>
     <string name="notification_adb_pairing_service_found_title">已找到配对服务</string>
     <string name="notification_adb_pairing_stop_searching">停止搜索</string>

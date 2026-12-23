@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/notification_keypad_background"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/pairing_code_display"
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:fontFamily="monospace"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.08"
+        android:text="·  ·  ·  ·  ·  ·"
+        android:textColor="@color/notification_keypad_text"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/pairing_code_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingBottom="4dp"
+        android:text="@string/notification_adb_pairing_code_hint"
+        android:textColor="@color/notification_keypad_secondary_text"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/key_1" style="@style/PairingKey" android:text="1" />
+        <TextView android:id="@+id/key_2" style="@style/PairingKey" android:text="2" />
+        <TextView android:id="@+id/key_3" style="@style/PairingKey" android:text="3" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/key_4" style="@style/PairingKey" android:text="4" />
+        <TextView android:id="@+id/key_5" style="@style/PairingKey" android:text="5" />
+        <TextView android:id="@+id/key_6" style="@style/PairingKey" android:text="6" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/key_7" style="@style/PairingKey" android:text="7" />
+        <TextView android:id="@+id/key_8" style="@style/PairingKey" android:text="8" />
+        <TextView android:id="@+id/key_9" style="@style/PairingKey" android:text="9" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/key_backspace"
+            style="@style/PairingKey"
+            android:text="@string/notification_adb_pairing_keypad_backspace"
+            android:textSize="14sp" />
+        <TextView android:id="@+id/key_0" style="@style/PairingKey" android:text="0" />
+        <TextView
+            android:id="@+id/key_confirm"
+            style="@style/PairingKey.Primary"
+            android:text="@string/notification_adb_pairing_keypad_confirm"
+            android:textSize="14sp" />
+    </LinearLayout>
+</LinearLayout>

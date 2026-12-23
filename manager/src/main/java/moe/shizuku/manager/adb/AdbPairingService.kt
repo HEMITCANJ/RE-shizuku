@@ -27,14 +27,17 @@ class AdbPairingService : Service() {
         private const val tag = "AdbPairingService"
 
         private const val notificationId = 1
-        private const val replyRequestId = 1
         private const val stopRequestId = 2
         private const val retryRequestId = 3
         private const val startAction = "start"
         private const val stopAction = "stop"
-        private const val replyAction = "reply"
-        private const val remoteInputResultKey = "paring_code"
-        private const val portKey = "paring_code"
+        private const val digitAction = "pairing_digit"
+        private const val backspaceAction = "pairing_backspace"
+        private const val confirmAction = "pairing_confirm"
+        private const val keypadPreferences = "adb_pairing_keypad"
+        private const val portKey = "pairing_port"
+        private const val digitKey = "pairing_digit_value"
+        private const val codeKey = "code"
 
         fun startIntent(context: Context): Intent {
             return Intent(context, AdbPairingService::class.java).setAction(startAction)
@@ -44,16 +47,40 @@ class AdbPairingService : Service() {
             return Intent(context, AdbPairingService::class.java).setAction(stopAction)
         }
 
-        private fun replyIntent(context: Context, port: Int): Intent {
-            return Intent(context, AdbPairingService::class.java).setAction(replyAction).putExtra(portKey, port)
+        private fun keypadIntent(
+            context: Context,
+            action: String,
+            requestId: Int,
+            port: Int,
+            digit: Int = -1
+        ): PendingIntent {
+            val intent = Intent(context, AdbPairingService::class.java)
+                .setAction(action)
+                .putExtra(portKey, port)
+                .putExtra(digitKey, digit)
+            val flags = PendingIntent.FLAG_UPDATE_CURRENT or
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_IMMUTABLE else 0
+            return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                PendingIntent.getForegroundService(context, requestId, intent, flags)
+            } else {
+                PendingIntent.getService(context, requestId, intent, flags)
+            }
         }
     }
 
     private var adbMdns: AdbMdns? = null
+    private var pairingPort = -1
+    private var pairingCode = ""
+    private val pairingPreferences by unsafeLazy {
+        getSharedPreferences(keypadPreferences, Context.MODE_PRIVATE)
+    }
 
     private val observer = Observer<Int> { port ->
         Log.i(tag, "Pairing service port: $port")
         if (port <= 0) return@Observer
+
+        pairingPort = port
+        pairingCode = ""
 
         // Since the service could be killed before user finishing input,
         // we need to put the port into Intent
@@ -66,6 +93,9 @@ class AdbPairingService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+
+        pairingPort = pairingPreferences.getInt(portKey, -1)
+        pairingCode = pairingPreferences.getString(codeKey, "").orEmpty().filter(Char::isDigit).take(6)
 
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(
@@ -84,17 +114,34 @@ class AdbPairingService : Service() {
             startAction -> {
                 onStart()
             }
-            replyAction -> {
-                val code = RemoteInput.getResultsFromIntent(intent)?.getCharSequence(remoteInputResultKey) ?: ""
+            digitAction -> {
                 val port = intent.getIntExtra(portKey, -1)
-                if (port != -1) {
-                    onInput(code.toString(), port)
+                val digit = intent.getIntExtra(digitKey, -1)
+                if (port > 0 && port == pairingPort && digit in 0..9) {
+                    if (pairingCode.length < 6) pairingCode += digit
+                    savePairingInput()
+                }
+                inputNotification()
+            }
+            backspaceAction -> {
+                val port = intent.getIntExtra(portKey, -1)
+                if (port > 0 && port == pairingPort) {
+                    pairingCode = pairingCode.dropLast(1)
+                    savePairingInput()
+                }
+                inputNotification()
+            }
+            confirmAction -> {
+                val port = intent.getIntExtra(portKey, -1)
+                if (port > 0 && port == pairingPort && pairingCode.matches(Regex("\\d{6}"))) {
+                    onInput(pairingCode, pairingPort)
                 } else {
-                    onStart()
+                    inputNotification(incomplete = true)
                 }
             }
             stopAction -> {
                 stopForeground(STOP_FOREGROUND_REMOVE)
+                clearPairingInput()
                 stopSelf()
                 null
             }
@@ -115,7 +162,7 @@ class AdbPairingService : Service() {
                 }
             }
         }
-        return START_REDELIVER_INTENT
+        return if (intent?.action == startAction) START_REDELIVER_INTENT else START_NOT_STICKY
     }
 
     private fun startSearch() {
@@ -215,6 +262,7 @@ class AdbPairingService : Service() {
                 }*/
                 .build()
         )
+        clearPairingInput()
         stopSelf()
     }
 
@@ -256,46 +304,55 @@ class AdbPairingService : Service() {
             .build()
     }
 
-    private val replyNotificationAction by unsafeLazy {
-        val remoteInput = RemoteInput.Builder(remoteInputResultKey).run {
-            setLabel(getString(R.string.dialog_adb_pairing_paring_code))
-            build()
+    private fun keypadPendingIntent(action: String, requestId: Int, digit: Int = -1): PendingIntent =
+        keypadIntent(this, action, requestId, pairingPort, digit)
+
+    private fun inputNotification(incomplete: Boolean = false): Notification {
+        val codeView = android.widget.RemoteViews(packageName, R.layout.notification_adb_pairing_keypad)
+        val display = (0 until 6).joinToString("  ") { index ->
+            pairingCode.getOrNull(index)?.toString() ?: "·"
         }
+        codeView.setTextViewText(R.id.pairing_code_display, display)
 
-        val pendingIntent = PendingIntent.getForegroundService(
-            this,
-            replyRequestId,
-            replyIntent(this, -1),
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
-                PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-            else
-                PendingIntent.FLAG_UPDATE_CURRENT
+        val digits = intArrayOf(
+            R.id.key_1, R.id.key_2, R.id.key_3,
+            R.id.key_4, R.id.key_5, R.id.key_6,
+            R.id.key_7, R.id.key_8, R.id.key_9,
+            R.id.key_0
         )
+        val values = intArrayOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 0)
+        digits.forEachIndexed { index, viewId ->
+            codeView.setOnClickPendingIntent(
+                viewId,
+                keypadPendingIntent(digitAction, 20 + values[index], values[index])
+            )
+        }
+        codeView.setOnClickPendingIntent(R.id.key_backspace, keypadPendingIntent(backspaceAction, 40))
+        codeView.setOnClickPendingIntent(R.id.key_confirm, keypadPendingIntent(confirmAction, 41))
 
-        Notification.Action.Builder(
-            null,
-            getString(R.string.notification_adb_pairing_input_paring_code),
-            pendingIntent
-        )
-            .addRemoteInput(remoteInput)
+        return Notification.Builder(this, notificationChannel)
+            .setColor(getColor(R.color.notification))
+            .setSmallIcon(R.drawable.ic_system_icon)
+            .setContentTitle(getString(
+                if (incomplete) R.string.notification_adb_pairing_code_incomplete
+                else R.string.notification_adb_pairing_service_found_title
+            ))
+            .setContentText(display)
+            .setCustomBigContentView(codeView)
             .build()
     }
 
-    private fun replyNotificationAction(port: Int): Notification.Action {
-        // Ensure pending intent is created
-        val action = replyNotificationAction
+    private fun savePairingInput() {
+        pairingPreferences.edit()
+            .putInt(portKey, pairingPort)
+            .putString(codeKey, pairingCode)
+            .apply()
+    }
 
-        PendingIntent.getForegroundService(
-            this,
-            replyRequestId,
-            replyIntent(this, port),
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
-                PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-            else
-                PendingIntent.FLAG_UPDATE_CURRENT
-        )
-
-        return action
+    private fun clearPairingInput() {
+        pairingPort = -1
+        pairingCode = ""
+        pairingPreferences.edit().clear().apply()
     }
 
     private val searchingNotification by unsafeLazy {
@@ -308,12 +365,10 @@ class AdbPairingService : Service() {
     }
 
     private fun createInputNotification(port: Int): Notification {
-        return Notification.Builder(this, notificationChannel)
-            .setColor(getColor(R.color.notification))
-            .setContentTitle(getString(R.string.notification_adb_pairing_service_found_title))
-            .setSmallIcon(R.drawable.ic_system_icon)
-            .addAction(replyNotificationAction(port))
-            .build()
+        pairingPort = port
+        pairingCode = ""
+        savePairingInput()
+        return inputNotification()
     }
 
     private val workingNotification by unsafeLazy {
