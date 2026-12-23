@@ -3,35 +3,45 @@
 
     <style name="AppTheme" parent="Theme.Light" />
 
+    <style name="MiuixButton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">44dp</item>
+        <item name="insetTop">2dp</item>
+        <item name="insetBottom">2dp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="iconPadding">10dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
     <style name="Card">
         <item name="android:duplicateParentState">true</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:paddingStart">16dp</item>
-        <item name="android:paddingEnd">16dp</item>
-        <item name="android:paddingTop">16dp</item>
-        <item name="android:paddingBottom">16dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingBottom">18dp</item>
     </style>
 
     <style name="Card.Light" />
 
-    <style name="CardButton" parent="Widget.Material3.Button">
+    <style name="CardButton" parent="MiuixButton">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="iconPadding">12dp</item>
     </style>
 
     <style name="CardTitle">
         <item name="android:textAppearance">?textAppearanceBodyLarge</item>
         <item name="android:textColor">?android:textColorPrimary</item>
-        <item name="android:textSize">16sp</item>
-        <item name="android:lineSpacingExtra">1sp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:lineSpacingExtra">2sp</item>
     </style>
 
     <style name="CardSummary">
         <item name="android:textAppearance">?textAppearanceBodyMedium</item>
         <item name="android:textColor">?android:textColorSecondary</item>
-        <item name="android:layout_marginTop">4sp</item>
+        <item name="android:layout_marginTop">5dp</item>
     </style>
 
     <style name="CardContent">
@@ -40,10 +50,10 @@
     </style>
 
     <style name="CardIcon">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
         <item name="android:background">@drawable/shape_circle_icon_background</item>
-        <item name="android:tint">?colorOnPrimaryContainer</item>
+        <item name="android:tint">?colorPrimary</item>
         <item name="android:tintMode">src_in</item>
         <item name="android:backgroundTint">?colorPrimaryContainer</item>
         <item name="android:backgroundTintMode">src_in</item>
@@ -68,20 +78,20 @@
     <style name="FilledCard" parent="@style/Widget.Material3.CardView.Filled">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">-4dp</item>
-        <item name="android:layout_marginEnd">-4dp</item>
+        <item name="android:layout_marginStart">0dp</item>
+        <item name="android:layout_marginEnd">0dp</item>
         <item name="android:checkable">true</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
         <item name="android:clipChildren">false</item>
         <item name="android:clipToPadding">false</item>
         <item name="cardCornerRadius">16dp</item>
-        <item name="contentPaddingStart">20dp</item>
-        <item name="contentPaddingEnd">20dp</item>
-        <item name="contentPaddingLeft">20dp</item>
-        <item name="contentPaddingRight">20dp</item>
-        <item name="contentPaddingTop">16dp</item>
-        <item name="contentPaddingBottom">16dp</item>
+        <item name="contentPaddingStart">18dp</item>
+        <item name="contentPaddingEnd">18dp</item>
+        <item name="contentPaddingLeft">18dp</item>
+        <item name="contentPaddingRight">18dp</item>
+        <item name="contentPaddingTop">18dp</item>
+        <item name="contentPaddingBottom">18dp</item>
         <item name="cardBackgroundColor">?colorSurfaceContainerLow</item>
     </style>
 

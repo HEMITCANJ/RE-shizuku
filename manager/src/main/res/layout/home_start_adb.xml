@@ -33,9 +33,9 @@
         style="@style/CardContent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+         android:layout_marginTop="18dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="24dp"
+         android:layout_marginBottom="18dp"
         tools:text="@string/home_adb_description" />
 
     <com.google.android.material.button.MaterialButton

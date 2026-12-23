@@ -145,8 +145,11 @@ With %1$s, in any terminal app, you can connect to and interact with the shell r
     <string name="notification_adb_pairing_stop_searching">Stop searching</string>
     <string name="notification_adb_pairing_working_title">Pairing in progress</string>
     <string name="notification_adb_pairing_succeed_title">Pairing successful</string>
-    <string name="notification_adb_pairing_succeed_text">You can start Shizuku service now.</string>
+    <string name="notification_adb_pairing_succeed_text">Shizuku service has started.</string>
     <string name="notification_adb_pairing_failed_title">Pairing failed</string>
+    <string name="notification_adb_pairing_start_failed_title">Paired, but Shizuku could not start</string>
+    <string name="notification_adb_pairing_start_failed_text">Open REshizuku and start the service from the home screen.</string>
+    <string name="notification_adb_pairing_start_timeout">Wireless debugging did not report a connection service within 30 seconds. Open REshizuku and start the service from the home screen.</string>
     <string name="notification_adb_pairing_retry">Retry</string>
 
     <!-- Permission related, appears in system permission UI -->

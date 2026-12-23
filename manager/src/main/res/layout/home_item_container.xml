@@ -11,5 +11,7 @@
     app:cardBackgroundColor="@color/home_card_background_color"
     app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
+    app:strokeColor="?colorOutlineVariant"
+    app:strokeWidth="1dp"
     tools:layout_height="100dp"
     tools:layout_margin="24dp" />

@@ -7,13 +7,18 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import androidx.lifecycle.Observer
+import java.io.ByteArrayOutputStream
+import java.nio.charset.StandardCharsets
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.starter.Starter
 import rikka.core.ktx.unsafeLazy
 import java.net.ConnectException
 
@@ -69,9 +74,16 @@ class AdbPairingService : Service() {
     }
 
     private var adbMdns: AdbMdns? = null
+    private var connectMdns: AdbMdns? = null
     private var pairingPort = -1
     private var pairingCode = ""
     private var pairingInProgress = false
+    private var startingService = false
+    private var pairingSucceeded = false
+    private var connectAttemptStarted = false
+    private var resultHandled = false
+    private val startTimeoutHandler by unsafeLazy { Handler(Looper.getMainLooper()) }
+    private var startTimeout: Runnable? = null
     private val pairingPreferences by unsafeLazy {
         getSharedPreferences(keypadPreferences, Context.MODE_PRIVATE)
     }
@@ -187,10 +199,21 @@ class AdbPairingService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         stopSearch()
+        connectMdns?.stop()
+        startTimeout?.let(startTimeoutHandler::removeCallbacks)
+        startTimeout = null
     }
 
     private fun onStart(): Notification {
         pairingInProgress = false
+        startingService = false
+        pairingSucceeded = false
+        connectAttemptStarted = false
+        resultHandled = false
+        startTimeout?.let(startTimeoutHandler::removeCallbacks)
+        startTimeout = null
+        connectMdns?.stop()
+        connectMdns = null
         clearPairingInput()
         startSearch()
         return searchingNotification
@@ -210,11 +233,15 @@ class AdbPairingService : Service() {
             }
 
             AdbPairingClient(host, port, code, key).runCatching {
-                start()
+                use { it.start() }
             }.onFailure {
                 handleResult(false, it)
             }.onSuccess {
-                handleResult(it, null)
+                if (it) {
+                    startShizukuService(key)
+                } else {
+                    handleResult(false, AdbException("Wireless debugging pairing did not complete."))
+                }
             }
         }
 
@@ -222,7 +249,16 @@ class AdbPairingService : Service() {
     }
 
     private fun handleResult(success: Boolean, exception: Throwable?) {
+        if (resultHandled || (success && pairingSucceeded && !connectAttemptStarted)) return
+        resultHandled = true
+        val startFailed = pairingSucceeded && !success
         pairingInProgress = false
+        startingService = false
+        connectAttemptStarted = false
+        startTimeout?.let(startTimeoutHandler::removeCallbacks)
+        startTimeout = null
+        connectMdns?.stop()
+        connectMdns = null
         stopForeground(STOP_FOREGROUND_REMOVE)
 
         val title: String
@@ -236,9 +272,14 @@ class AdbPairingService : Service() {
 
             stopSearch()
         } else {
-            title = getString(R.string.notification_adb_pairing_failed_title)
+            title = getString(
+                if (startFailed) R.string.notification_adb_pairing_start_failed_title
+                else R.string.notification_adb_pairing_failed_title
+            )
 
-            text = when (exception) {
+            text = if (startFailed) {
+                exception?.message?.take(240) ?: getString(R.string.notification_adb_pairing_start_failed_text)
+            } else when (exception) {
                 is ConnectException -> {
                     getString(R.string.cannot_connect_port)
                 }
@@ -354,9 +395,48 @@ class AdbPairingService : Service() {
             .build()
     }
 
+    private fun startShizukuService(key: AdbKey) {
+        startingService = true
+        pairingSucceeded = true
+        connectAttemptStarted = false
+        stopSearch()
+        startTimeout = Runnable {
+            if (startingService) {
+                handleResult(false, AdbException(getString(R.string.notification_adb_pairing_start_timeout)))
+            }
+        }.also { startTimeoutHandler.postDelayed(it, 30_000L) }
+
+        val mdns = AdbMdns(this, AdbMdns.TLS_CONNECT) { port ->
+            if (port > 0 && startingService && !connectAttemptStarted) {
+                connectAttemptStarted = true
+                connectMdns?.stop()
+                connectMdns = null
+                GlobalScope.launch(Dispatchers.IO) {
+                    runCatching {
+                        val output = ByteArrayOutputStream()
+                        AdbClient("127.0.0.1", port, key).use { client ->
+                            client.connect()
+                            client.shellCommand(Starter.internalCommand) { output.write(it) }
+                        }
+                        val message = output.toString(StandardCharsets.UTF_8.name()).trim()
+                        check(message.endsWith("info: shizuku_starter exit with 0")) {
+                            message.ifEmpty { "ADB shell closed before Shizuku reported a successful start." }
+                        }
+                    }.onSuccess {
+                        handleResult(true, null)
+                    }.onFailure {
+                        handleResult(false, it)
+                    }
+                }
+            }
+        }
+        connectMdns = mdns
+        mdns.start()
+    }
+
     private fun currentNotification(startId: Int): Notification? = when {
         pairingPort > 0 -> inputNotification()
-        pairingInProgress -> workingNotification
+        pairingInProgress || startingService -> workingNotification
         started -> searchingNotification
         else -> {
             stopSelf(startId)

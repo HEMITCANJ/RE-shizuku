@@ -14,9 +14,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="@null"
+        android:background="?colorSurface"
         android:elevation="0dp"
-        android:minHeight="64dp"
+        android:minHeight="72dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
         android:theme="@style/ThemeOverlay.MaterialComponents.ActionBar"
         app:layout_collapseMode="pin"
         tools:title="Title" />

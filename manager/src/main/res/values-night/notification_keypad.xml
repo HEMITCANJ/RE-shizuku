@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="notification_keypad_surface">#FF252525</color>
-    <color name="notification_keypad_key">#FF383838</color>
+    <color name="notification_keypad_surface">#FF1D202A</color>
+    <color name="notification_keypad_key">#FF292D3A</color>
     <color name="notification_keypad_primary">#FFAEBBFF</color>
     <color name="notification_keypad_text">#FFF3F3F3</color>
-    <color name="notification_keypad_secondary_text">#FFB3B3B3</color>
+    <color name="notification_keypad_secondary_text">#FFB7BED2</color>
     <color name="notification_keypad_ripple">#33AEBBFF</color>
     <color name="notification_keypad_primary_ripple">#33000000</color>
 </resources>

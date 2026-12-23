@@ -2,13 +2,26 @@
 <resources>
 
     <style name="Base.AppTheme.Light" parent="Theme.Material3.Light.Shizuku">
-        <item name="android:statusBarColor">?android:colorBackground</item>
-        <item name="android:navigationBarColor">?android:colorBackground</item>
+        <item name="android:colorBackground">@color/miuix_surface_light</item>
+        <item name="android:statusBarColor">@color/miuix_surface_light</item>
+        <item name="android:navigationBarColor">@color/miuix_surface_light</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
 
         <item name="appColorPrimary">@color/app_color_light</item>
+        <item name="colorPrimary">@color/app_color_light</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryContainer">@color/miuix_primary_container_light</item>
+        <item name="colorOnPrimaryContainer">@color/miuix_on_primary_container_light</item>
+        <item name="colorSecondaryContainer">@color/miuix_secondary_container_light</item>
+        <item name="colorOnSecondaryContainer">@color/miuix_on_secondary_container_light</item>
+        <item name="colorSurface">@color/miuix_surface_light</item>
+        <item name="colorSurfaceVariant">@color/miuix_surface_container_light</item>
+        <item name="colorSurfaceContainerLow">@color/miuix_surface_container_low_light</item>
+        <item name="colorSurfaceContainer">@color/miuix_surface_container_light</item>
+        <item name="colorOutlineVariant">@color/miuix_outline_variant_light</item>
         <item name="homeCardStyle">@style/Card.Light</item>
+        <item name="materialButtonStyle">@style/MiuixButton</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
@@ -19,12 +32,25 @@
     <style name="Theme.Light" parent="Base.AppTheme.Light" />
 
     <style name="Base.AppTheme" parent="Theme.Material3.Dark.Shizuku">
-        <item name="android:statusBarColor">?android:colorBackground</item>
-        <item name="android:navigationBarColor">?android:colorBackground</item>
+        <item name="android:colorBackground">@color/miuix_surface_dark</item>
+        <item name="android:statusBarColor">@color/miuix_surface_dark</item>
+        <item name="android:navigationBarColor">@color/miuix_surface_dark</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
         <item name="appColorPrimary">@color/app_color_dark</item>
+        <item name="colorPrimary">@color/app_color_dark</item>
+        <item name="colorOnPrimary">@color/miuix_on_primary_dark</item>
+        <item name="colorPrimaryContainer">@color/miuix_primary_container_dark</item>
+        <item name="colorOnPrimaryContainer">@color/miuix_on_primary_container_dark</item>
+        <item name="colorSecondaryContainer">@color/miuix_secondary_container_dark</item>
+        <item name="colorOnSecondaryContainer">@color/miuix_on_secondary_container_dark</item>
+        <item name="colorSurface">@color/miuix_surface_dark</item>
+        <item name="colorSurfaceVariant">@color/miuix_surface_container_dark</item>
+        <item name="colorSurfaceContainerLow">@color/miuix_surface_container_low_dark</item>
+        <item name="colorSurfaceContainer">@color/miuix_surface_container_dark</item>
+        <item name="colorOutlineVariant">@color/miuix_outline_variant_dark</item>
         <item name="homeCardStyle">@style/Card</item>
+        <item name="materialButtonStyle">@style/MiuixButton</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>

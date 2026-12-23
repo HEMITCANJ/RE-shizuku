@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="notification_keypad_surface">#FFF5F5F5</color>
+    <color name="notification_keypad_surface">#FFF1F2F7</color>
     <color name="notification_keypad_key">#FFFFFFFF</color>
     <color name="notification_keypad_primary">#FF536DCE</color>
     <color name="notification_keypad_text">#FF202124</color>
