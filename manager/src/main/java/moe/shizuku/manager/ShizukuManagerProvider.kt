@@ -16,6 +16,7 @@ class ShizukuManagerProvider : ShizukuProvider() {
 
     companion object {
         private const val EXTRA_BINDER = "io.gitee.reshizuku.intent.extra.BINDER"
+        private const val METHOD_SEND_BINDER = "sendBinder"
         private const val METHOD_SEND_USER_SERVICE = "sendUserService"
     }
 
@@ -26,6 +27,20 @@ class ShizukuManagerProvider : ShizukuProvider() {
 
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
         if (extras == null) return null
+
+        if (method == METHOD_SEND_BINDER) {
+            return try {
+                extras.classLoader = BinderContainer::class.java.classLoader
+                val binder = extras.getParcelable<BinderContainer>(EXTRA_BINDER)?.binder ?: return null
+                val packageName = context?.packageName ?: return null
+                Shizuku.onBinderReceived(binder, packageName)
+                LOGGER.i("received Shizuku Binder from server")
+                Bundle()
+            } catch (e: Throwable) {
+                LOGGER.e(e, "receive Shizuku Binder")
+                null
+            }
+        }
 
         return if (method == METHOD_SEND_USER_SERVICE) {
             try {
