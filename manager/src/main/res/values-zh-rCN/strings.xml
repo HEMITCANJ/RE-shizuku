@@ -50,6 +50,9 @@
     <string name="home_learn_more_title">了解 Shizuku</string>
     <string name="home_learn_more_description">了解如何使用 Shizuku 开发</string>
     <string name="app_management_item_summary_requires_root">* 需要以 root 执行的 Shizuku</string>
+    <string name="app_management_search_hint">搜索应用名称或包名</string>
+    <string name="app_management_authorized_count">已授权 %1$d 个应用</string>
+    <string name="app_management_permission_update_failed">无法更新此应用的 Shizuku 授权。</string>
     <string name="settings_translation_contributors">翻译贡献者</string>
     <string name="translation_contributors"/>
     <string name="settings_translation">参与翻译</string>

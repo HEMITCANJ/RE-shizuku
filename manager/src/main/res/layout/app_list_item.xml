@@ -3,9 +3,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?android:attr/selectableItemBackground"
+    android:layout_marginStart="12dp"
+    android:layout_marginTop="4dp"
+    android:layout_marginEnd="12dp"
+    android:layout_marginBottom="4dp"
+    android:background="@drawable/app_authorization_card"
     android:gravity="center_vertical"
-    android:minHeight="64dp"
+    android:minHeight="76dp"
     android:orientation="horizontal"
     android:paddingStart="@dimen/list_padding"
     android:paddingTop="16dp"
@@ -15,15 +19,16 @@
 
     <ImageView
         android:id="@android:id/icon"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:contentDescription="@null"
         tools:src="@drawable/ic_launcher" />
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="8dp"
         android:layout_weight="1"
         android:gravity="center_vertical"
         android:orientation="vertical">
@@ -32,7 +37,7 @@
             android:id="@android:id/title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textAppearance="?textAppearanceBodyLarge"
+            style="@style/CardTitle"
             tools:text="Shizuku" />
 
         <TextView
@@ -40,9 +45,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="?textAppearanceBodyMedium"
-            android:layout_marginTop="2sp"
-            android:textColor="?textColorOnSurfaceHighEmphasis"
-            android:textSize="14sp"
+            android:layout_marginTop="2dp"
+            android:textColor="?android:textColorSecondary"
+            android:textSize="13sp"
             tools:text="moe.shizuku.manager" />
 
         <LinearLayout
@@ -66,7 +71,7 @@
         android:id="@+id/switch_widget"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:clickable="false"
-        android:focusable="false" />
+        android:minHeight="48dp"
+        android:filterTouchesWhenObscured="true" />
 
 </LinearLayout>

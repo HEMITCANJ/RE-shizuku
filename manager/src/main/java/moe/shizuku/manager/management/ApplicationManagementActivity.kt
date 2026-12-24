@@ -1,9 +1,12 @@
 package moe.shizuku.manager.management
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.TypedValue
 import android.view.MenuItem
 import android.widget.Toast
+import android.content.pm.PackageInfo
 import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
@@ -20,6 +23,8 @@ class ApplicationManagementActivity : AppBarActivity() {
 
     private val viewModel by appsViewModel()
     private val adapter = AppsAdapter()
+    private var packages: List<PackageInfo> = emptyList()
+    private var searchQuery = ""
 
     private val binderDeadListener = Shizuku.OnBinderDeadListener {
         if (!isFinishing) {
@@ -43,7 +48,8 @@ class ApplicationManagementActivity : AppBarActivity() {
         viewModel.packages.observe(this) {
             when (it.status) {
                 Status.SUCCESS -> {
-                    adapter.updateData(it.data)
+                    packages = it.data
+                    applyFilter()
                 }
                 Status.ERROR -> {
                     finish()
@@ -56,6 +62,11 @@ class ApplicationManagementActivity : AppBarActivity() {
                 }
             }
         }
+        viewModel.grantedCount.observe(this) { result ->
+            if (result.status == Status.SUCCESS) {
+                binding.authorizedCount.text = getString(R.string.app_management_authorized_count, result.data)
+            }
+        }
         if (viewModel.packages.value == null) {
             viewModel.load()
         }
@@ -64,6 +75,15 @@ class ApplicationManagementActivity : AppBarActivity() {
         recyclerView.adapter = adapter
         recyclerView.fixEdgeEffect()
         recyclerView.addEdgeSpacing(top = 8f, bottom = 8f, unit = TypedValue.COMPLEX_UNIT_DIP)
+
+        binding.search.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                searchQuery = s?.toString()?.trim().orEmpty()
+                applyFilter()
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
 
         adapter.registerAdapterDataObserver(object : AdapterDataObserver() {
             override fun onItemRangeChanged(positionStart: Int, itemCount: Int, payload: Any?) {
@@ -83,5 +103,14 @@ class ApplicationManagementActivity : AppBarActivity() {
     override fun onResume() {
         super.onResume()
         adapter.notifyDataSetChanged()
+    }
+
+    private fun applyFilter() {
+        val query = searchQuery.lowercase(Locale.ROOT)
+        val filtered = if (query.isEmpty()) packages else packages.filter { info ->
+            info.packageName.lowercase(Locale.ROOT).contains(query) ||
+                info.applicationInfo?.loadLabel(packageManager)?.toString()?.lowercase(Locale.ROOT)?.contains(query) == true
+        }
+        adapter.updateData(filtered)
     }
 }
