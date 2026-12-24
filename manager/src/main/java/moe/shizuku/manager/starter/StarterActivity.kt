@@ -31,6 +31,9 @@ private class NotRootedException : Exception()
 
 class StarterActivity : AppBarActivity() {
 
+    private var waitingForService = false
+    private var serviceStarted = false
+
     private val viewModel by viewModels {
         ViewModel(
             this,
@@ -51,12 +54,15 @@ class StarterActivity : AppBarActivity() {
 
         viewModel.output.observe(this) {
             val output = it.data!!.trim()
-            if (output.endsWith("info: shizuku_starter exit with 0")) {
+            if (!waitingForService && output.endsWith("info: shizuku_starter exit with 0")) {
+                waitingForService = true
                 viewModel.appendOutput("")
                 viewModel.appendOutput("Waiting for service...")
 
-                Shizuku.addBinderReceivedListener(object : Shizuku.OnBinderReceivedListener {
+                val listener = object : Shizuku.OnBinderReceivedListener {
                     override fun onBinderReceived() {
+                        if (serviceStarted) return
+                        serviceStarted = true
                         Shizuku.removeBinderReceivedListener(this)
                         viewModel.appendOutput("Service started, this window will be automatically closed in 3 seconds")
 
@@ -64,7 +70,11 @@ class StarterActivity : AppBarActivity() {
                             if (!isFinishing) finish()
                         }, 3000)
                     }
-                })
+                }
+                Shizuku.addBinderReceivedListenerSticky(listener)
+                if (Shizuku.pingBinder()) {
+                    listener.onBinderReceived()
+                }
             } else if (it.status == Status.ERROR) {
                 var message = 0
                 when (it.error) {
