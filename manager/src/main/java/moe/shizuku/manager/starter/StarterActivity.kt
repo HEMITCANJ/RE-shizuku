@@ -2,6 +2,8 @@ package moe.shizuku.manager.starter
 
 import android.content.Context
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -33,6 +35,38 @@ class StarterActivity : AppBarActivity() {
 
     private var waitingForService = false
     private var serviceStarted = false
+    private val serviceWaitHandler = Handler(Looper.getMainLooper())
+    private var serviceWaitStartedAt = 0L
+    private var lastServiceWaitProgressAt = 0L
+    private var binderListener: Shizuku.OnBinderReceivedListener? = null
+
+    private val serviceWaitRunnable = object : Runnable {
+        override fun run() {
+            if (!waitingForService || serviceStarted || isFinishing) return
+            val binderAvailable = try {
+                Shizuku.pingBinder()
+            } catch (e: Throwable) {
+                Log.w("StarterActivity", "Unable to ping Shizuku Binder", e)
+                false
+            }
+            if (binderAvailable) {
+                markServiceStarted()
+                return
+            }
+            val elapsed = android.os.SystemClock.elapsedRealtime() - serviceWaitStartedAt
+            if (elapsed >= 30_000L) {
+                waitingForService = false
+                viewModel.appendOutput("The starter exited successfully, but no Shizuku Binder reached this app within 30 seconds.")
+                viewModel.appendOutput("The server may have stopped, or the manager provider did not receive the Binder. Check the system log, then try again.")
+                return
+            }
+            if (elapsed - lastServiceWaitProgressAt >= 5_000L) {
+                lastServiceWaitProgressAt = elapsed
+                viewModel.appendOutput("Still waiting for Shizuku Binder (${elapsed / 1000}s)...")
+            }
+            serviceWaitHandler.postDelayed(this, 500L)
+        }
+    }
 
     private val viewModel by viewModels {
         ViewModel(
@@ -56,25 +90,19 @@ class StarterActivity : AppBarActivity() {
             val output = it.data!!.trim()
             if (!waitingForService && output.endsWith("info: shizuku_starter exit with 0")) {
                 waitingForService = true
+                serviceWaitStartedAt = android.os.SystemClock.elapsedRealtime()
+                lastServiceWaitProgressAt = 0L
                 viewModel.appendOutput("")
                 viewModel.appendOutput("Waiting for service...")
 
                 val listener = object : Shizuku.OnBinderReceivedListener {
                     override fun onBinderReceived() {
-                        if (serviceStarted) return
-                        serviceStarted = true
-                        Shizuku.removeBinderReceivedListener(this)
-                        viewModel.appendOutput("Service started, this window will be automatically closed in 3 seconds")
-
-                        window?.decorView?.postDelayed({
-                            if (!isFinishing) finish()
-                        }, 3000)
+                        markServiceStarted()
                     }
                 }
+                binderListener = listener
                 Shizuku.addBinderReceivedListenerSticky(listener)
-                if (Shizuku.pingBinder()) {
-                    listener.onBinderReceived()
-                }
+                serviceWaitHandler.post(serviceWaitRunnable)
             } else if (it.status == Status.ERROR) {
                 var message = 0
                 when (it.error) {
@@ -101,6 +129,27 @@ class StarterActivity : AppBarActivity() {
             }
             binding.text1.text = output
         }
+    }
+
+    private fun markServiceStarted() {
+        if (serviceStarted) return
+        serviceStarted = true
+        waitingForService = false
+        serviceWaitHandler.removeCallbacks(serviceWaitRunnable)
+        binderListener?.let { Shizuku.removeBinderReceivedListener(it) }
+        binderListener = null
+        viewModel.appendOutput("Service started, this window will be automatically closed in 3 seconds")
+
+        window?.decorView?.postDelayed({
+            if (!isFinishing) finish()
+        }, 3000)
+    }
+
+    override fun onDestroy() {
+        serviceWaitHandler.removeCallbacks(serviceWaitRunnable)
+        binderListener?.let { Shizuku.removeBinderReceivedListener(it) }
+        binderListener = null
+        super.onDestroy()
     }
 
     companion object {
