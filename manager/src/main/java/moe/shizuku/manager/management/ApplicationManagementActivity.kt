@@ -48,7 +48,7 @@ class ApplicationManagementActivity : AppBarActivity() {
         viewModel.packages.observe(this) {
             when (it.status) {
                 Status.SUCCESS -> {
-                    packages = it.data
+                    packages = it.data.orEmpty()
                     applyFilter()
                 }
                 Status.ERROR -> {
