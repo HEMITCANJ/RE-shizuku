@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name" translatable="false">REshizuku</string>
     <string name="home_dashboard_subtitle">Wireless debugging manager</string>
+    <string name="home_section_overview">SERVICE &amp; TOOLS</string>
 
     <!-- To translators: you can leave your here -->
     <string name="translation_contributors" />

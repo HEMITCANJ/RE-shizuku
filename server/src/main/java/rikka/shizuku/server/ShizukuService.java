@@ -557,11 +557,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             }
 
             Bundle extra = new Bundle();
-            // The manager accepts the fork's key; third-party providers use the Shizuku API key.
-            String binderKey = MANAGER_APPLICATION_ID.equals(packageName)
-                    ? "io.gitee.reshizuku.intent.extra.BINDER"
-                    : "moe.shizuku.privileged.api.intent.extra.BINDER";
-            extra.putParcelable(binderKey, new BinderContainer(binder));
+            extra.putParcelable("moe.shizuku.privileged.api.intent.extra.BINDER", new BinderContainer(binder));
 
             Bundle reply = IContentProviderUtils.callCompat(provider, null, name, "sendBinder", null, extra);
             if (reply != null) {

@@ -57,6 +57,7 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
         val context = v.context
         var expected: Boolean? = null
         var failure: Exception? = null
+        var operationSucceeded = false
         try {
             confirmedGranted = AuthorizationManager.granted(packageName, uid)
             expected = !confirmedGranted
@@ -66,6 +67,7 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
                 AuthorizationManager.grant(packageName, uid)
             }
             confirmedGranted = AuthorizationManager.granted(packageName, uid)
+            operationSucceeded = confirmedGranted == expected
         } catch (e: Exception) {
             failure = e
             Log.w("AppViewHolder", "Permission update failed for $packageName", e)
@@ -77,7 +79,7 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
         val position = bindingAdapterPosition
         if (position != RecyclerView.NO_POSITION) adapter.notifyItemChanged(position, Any())
 
-        if (failure == null && expected == confirmedGranted) return
+        if (failure == null && operationSucceeded) return
         val serverUid = runCatching { Shizuku.getUid() }.getOrNull()
         if (failure is SecurityException && serverUid != null && serverUid > 0) {
             val dialog = MaterialAlertDialogBuilder(context)
