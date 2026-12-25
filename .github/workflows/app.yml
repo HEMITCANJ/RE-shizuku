@@ -4,6 +4,13 @@ on:
   push:
     branches: [develop, master]
   workflow_dispatch:
+    inputs:
+      target_branch:
+        description: Branch to build when running this workflow manually
+        required: true
+        type: choice
+        options: [develop, master]
+        default: develop
 
 permissions:
   contents: read
@@ -13,12 +20,14 @@ jobs:
     name: Build REshizuku
     runs-on: ubuntu-latest
     env:
-      BUILD_VARIANT: ${{ github.ref == 'refs/heads/master' && 'release' || 'debug' }}
+      TARGET_BRANCH: ${{ github.event_name == 'workflow_dispatch' && inputs.target_branch || github.ref_name }}
+      BUILD_VARIANT: ${{ (github.event_name == 'workflow_dispatch' && inputs.target_branch || github.ref_name) == 'master' && 'release' || 'debug' }}
 
     steps:
       - name: Checkout REshizuku
         uses: actions/checkout@v4
         with:
+          ref: ${{ env.TARGET_BRANCH }}
           submodules: recursive
           fetch-depth: 0
           persist-credentials: false
@@ -35,7 +44,7 @@ jobs:
           cache-read-only: ${{ github.event_name == 'pull_request' }}
 
       - name: Configure release signing
-        if: github.ref == 'refs/heads/master'
+        if: env.TARGET_BRANCH == 'master'
         env:
           KEYSTORE: ${{ secrets.KEYSTORE }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
