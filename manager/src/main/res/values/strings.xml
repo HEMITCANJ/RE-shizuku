@@ -2,6 +2,10 @@
     <string name="app_name" translatable="false">REshizuku</string>
     <string name="home_dashboard_subtitle">Wireless debugging manager</string>
     <string name="home_quick_actions">QUICK ACTIONS</string>
+    <string name="home_security_section">Security</string>
+    <string name="home_device_model">Device</string>
+    <string name="home_android_version">Android version</string>
+    <string name="home_android_version_value">Android %1$s (API %2$d)</string>
     <string name="home_open_wireless_debugging">Wireless debugging</string>
     <string name="home_open_developer_tiles">Developer tile configuration</string>
     <string name="home_close_usb_debugging">Close USB debugging when stopping</string>

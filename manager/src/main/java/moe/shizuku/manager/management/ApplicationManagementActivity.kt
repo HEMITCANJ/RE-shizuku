@@ -6,8 +6,12 @@ import android.text.TextWatcher
 import android.util.TypedValue
 import android.view.MenuItem
 import android.widget.Toast
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.content.pm.PackageInfo
 import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppBarActivity
@@ -74,7 +78,22 @@ class ApplicationManagementActivity : AppBarActivity() {
         val recyclerView = binding.list
         recyclerView.adapter = adapter
         recyclerView.fixEdgeEffect()
-        recyclerView.addEdgeSpacing(top = 8f, bottom = 8f, unit = TypedValue.COMPLEX_UNIT_DIP)
+        recyclerView.addEdgeSpacing(top = 0f, bottom = 0f, unit = TypedValue.COMPLEX_UNIT_DIP)
+        val dividerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = MaterialColors.getColor(recyclerView, R.attr.colorOutlineVariant)
+            strokeWidth = resources.displayMetrics.density
+        }
+        recyclerView.addItemDecoration(object : RecyclerView.ItemDecoration() {
+            override fun onDrawOver(canvas: Canvas, parent: RecyclerView, state: RecyclerView.State) {
+                val left = parent.paddingLeft + (16 * resources.displayMetrics.density).toInt()
+                val right = parent.width - parent.paddingRight - (16 * resources.displayMetrics.density).toInt()
+                for (index in 0 until parent.childCount - 1) {
+                    val child = parent.getChildAt(index)
+                    val y = child.bottom.toFloat()
+                    canvas.drawLine(left.toFloat(), y, right.toFloat(), y, dividerPaint)
+                }
+            }
+        })
 
         binding.search.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit

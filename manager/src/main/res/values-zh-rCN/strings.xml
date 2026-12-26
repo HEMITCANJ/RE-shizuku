@@ -3,6 +3,10 @@
     <string name="permission_label">使用 Shizuku</string>
     <string name="home_dashboard_subtitle">无线调试管理工具</string>
     <string name="home_quick_actions">快捷操作</string>
+    <string name="home_security_section">安全</string>
+    <string name="home_device_model">设备型号</string>
+    <string name="home_android_version">Android 版本</string>
+    <string name="home_android_version_value">Android %1$s（API %2$d）</string>
     <string name="home_open_wireless_debugging">无线 ADB</string>
     <string name="home_open_developer_tiles">开发者磁贴配置</string>
     <string name="home_close_usb_debugging">停止时关闭 USB 调试</string>

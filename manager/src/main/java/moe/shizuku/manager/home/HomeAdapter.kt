@@ -19,6 +19,8 @@ class HomeAdapter(private val homeModel: HomeViewModel, private val appsModel: A
     companion object {
 
         private const val ID_STATUS = 0L
+        private const val ID_QUICK_ACTIONS = 8L
+        private const val ID_DEVICE_INFO = 9L
         private const val ID_APPS = 1L
         private const val ID_TERMINAL = 2L
         private const val ID_START_ROOT = 3L
@@ -41,6 +43,8 @@ class HomeAdapter(private val homeModel: HomeViewModel, private val appsModel: A
 
         clear()
         addItem(ServerStatusViewHolder.CREATOR, status, ID_STATUS)
+        addItem(HomeQuickActionsViewHolder.CREATOR, null, ID_QUICK_ACTIONS)
+        addItem(HomeDeviceInfoViewHolder.CREATOR, null, ID_DEVICE_INFO)
 
         if (adbPermission) {
             addItem(ManageAppsViewHolder.CREATOR, status to grantedCount, ID_APPS)

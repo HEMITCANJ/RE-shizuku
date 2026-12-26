@@ -68,21 +68,13 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
         textView.text = title.toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE)
         summaryView.text = summary.toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE)
         val card = itemView as? MaterialCardView
-        if (ok) {
-            card?.setCardBackgroundColor(MaterialColors.getColor(itemView, R.attr.colorPrimaryContainer))
-            textView.setTextColor(MaterialColors.getColor(itemView, R.attr.colorOnPrimaryContainer))
-            summaryView.setTextColor(MaterialColors.getColor(itemView, R.attr.colorOnPrimaryContainer))
-            iconView.imageTintList = android.content.res.ColorStateList.valueOf(
-                MaterialColors.getColor(itemView, R.attr.colorOnPrimaryContainer)
-            )
-        } else {
-            card?.setCardBackgroundColor(MaterialColors.getColor(itemView, R.attr.colorSurfaceContainerLow))
-            textView.setTextColor(MaterialColors.getColor(itemView, android.R.attr.textColorPrimary))
-            summaryView.setTextColor(MaterialColors.getColor(itemView, android.R.attr.textColorSecondary))
-            iconView.imageTintList = android.content.res.ColorStateList.valueOf(
-                MaterialColors.getColor(itemView, R.attr.colorPrimary)
-            )
-        }
+        val backgroundAttr = if (ok) R.attr.homeStatusReadyBackground else R.attr.homeStatusErrorBackground
+        val foregroundAttr = if (ok) R.attr.homeStatusReadyForeground else R.attr.homeStatusErrorForeground
+        val foreground = MaterialColors.getColor(itemView, foregroundAttr)
+        card?.setCardBackgroundColor(MaterialColors.getColor(itemView, backgroundAttr))
+        textView.setTextColor(foreground)
+        summaryView.setTextColor(foreground)
+        iconView.imageTintList = android.content.res.ColorStateList.valueOf(foreground)
         if (TextUtils.isEmpty(summaryView.text)) {
             summaryView.visibility = View.GONE
         } else {

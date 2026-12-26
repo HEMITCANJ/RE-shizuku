@@ -24,4 +24,13 @@
     <color name="miuix_surface_container_low_dark">#1D202A</color>
     <color name="miuix_surface_container_dark">#252936</color>
     <color name="miuix_outline_variant_dark">#373C4B</color>
+
+    <color name="miuix_status_ready_light">#DFFAE4</color>
+    <color name="miuix_status_ready_foreground_light">#17251A</color>
+    <color name="miuix_status_error_light">#F8E2E2</color>
+    <color name="miuix_status_error_foreground_light">#2B1717</color>
+    <color name="miuix_status_ready_dark">#183B25</color>
+    <color name="miuix_status_ready_foreground_dark">#E5F7E9</color>
+    <color name="miuix_status_error_dark">#442323</color>
+    <color name="miuix_status_error_foreground_dark">#FFE8E8</color>
 </resources>

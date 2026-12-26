@@ -24,7 +24,6 @@ import rikka.core.ktx.unsafeLazy
 import rikka.lifecycle.Status
 import rikka.lifecycle.viewModels
 import rikka.recyclerview.addEdgeSpacing
-import rikka.recyclerview.addItemSpacing
 import rikka.recyclerview.fixEdgeEffect
 import rikka.shizuku.Shizuku
 
@@ -65,25 +64,7 @@ abstract class HomeActivity : AppBarActivity() {
         val recyclerView = binding.list
         recyclerView.adapter = adapter
         recyclerView.fixEdgeEffect()
-        recyclerView.addItemSpacing(top = 4f, bottom = 4f, unit = TypedValue.COMPLEX_UNIT_DIP)
-        // Horizontal padding is now handled in XML (paddingStart/paddingEnd = 20dp)
-        recyclerView.addEdgeSpacing(top = 4f, bottom = 4f, unit = TypedValue.COMPLEX_UNIT_DIP)
-
-        binding.closeUsbDebuggingOnStop.isChecked = ShizukuSettings.getPreferences().getBoolean(
-            ShizukuSettings.CLOSE_USB_DEBUGGING_ON_STOP,
-            false
-        )
-        binding.closeUsbDebuggingOnStop.setOnCheckedChangeListener { _, checked ->
-            ShizukuSettings.getPreferences().edit()
-                .putBoolean(ShizukuSettings.CLOSE_USB_DEBUGGING_ON_STOP, checked)
-                .apply()
-        }
-        binding.openWirelessDebugging.setOnClickListener {
-            openDeveloperSettings("intent:#Intent;component=com.android.settings/com.android.settings.inputmethod.InputMethodAndSubtypeEnablerActivity;S.:settings:show_fragment=com.android.settings.development.WirelessDebuggingFragment;end")
-        }
-        binding.openDeveloperTiles.setOnClickListener {
-            openDeveloperSettings("intent:#Intent;component=com.android.settings/com.android.settings.inputmethod.InputMethodAndSubtypeEnablerActivity;S.:settings:show_fragment=com.android.settings.development.qstile.DevelopmentTileConfigFragment;end")
-        }
+        recyclerView.addEdgeSpacing(top = 12f, bottom = 12f, left = 12f, right = 12f, unit = TypedValue.COMPLEX_UNIT_DIP)
 
         Shizuku.addBinderReceivedListenerSticky(binderReceivedListener)
         Shizuku.addBinderDeadListener(binderDeadListener)
@@ -96,18 +77,6 @@ abstract class HomeActivity : AppBarActivity() {
 
     private fun checkServerStatus() {
         homeModel.reload()
-    }
-
-    private fun openDeveloperSettings(uri: String) {
-        try {
-            startActivity(Intent.parseUri(uri, Intent.URI_INTENT_SCHEME))
-        } catch (e: Throwable) {
-            try {
-                startActivity(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
-            } catch (_: Throwable) {
-                android.widget.Toast.makeText(this, R.string.home_developer_settings_unavailable, android.widget.Toast.LENGTH_LONG).show()
-            }
-        }
     }
 
     override fun onDestroy() {

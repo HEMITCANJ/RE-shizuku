@@ -16,7 +16,7 @@
         android:layout_gravity="bottom"
         android:background="?colorSurface"
         android:elevation="0dp"
-        android:minHeight="72dp"
+        android:minHeight="56dp"
         android:paddingStart="8dp"
         android:paddingEnd="8dp"
         android:theme="@style/ThemeOverlay.MaterialComponents.ActionBar"
