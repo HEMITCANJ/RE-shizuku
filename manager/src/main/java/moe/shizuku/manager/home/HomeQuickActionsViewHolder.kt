@@ -1,7 +1,6 @@
 package moe.shizuku.manager.home
 
 import android.content.Intent
-import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,22 +32,29 @@ class HomeQuickActionsViewHolder(binding: HomeQuickActionsBinding, root: View) :
                 .apply()
         }
         binding.openWirelessDebugging.setOnClickListener {
-            openSettings(it, "com.android.settings.development.WirelessDebuggingFragment")
+            openDeveloperSettings(
+                it,
+                "intent:#Intent;component=com.android.settings/com.android.settings.inputmethod.InputMethodAndSubtypeEnablerActivity;S.:settings:show_fragment=com.android.settings.development.WirelessDebuggingFragment;end"
+            )
         }
         binding.openDeveloperTiles.setOnClickListener {
-            openSettings(it, "com.android.settings.development.qstile.DevelopmentTileConfigFragment")
+            openDeveloperSettings(
+                it,
+                "intent:#Intent;component=com.android.settings/com.android.settings.inputmethod.InputMethodAndSubtypeEnablerActivity;S.:settings:show_fragment=com.android.settings.development.qstile.DevelopmentTileConfigFragment;end"
+            )
         }
     }
 
-    private fun openSettings(view: View, fragment: String) {
+    private fun openDeveloperSettings(view: View, uri: String) {
         val context = view.context
-        val intent = Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).apply {
-            putExtra(":settings:show_fragment", fragment)
-        }
         try {
-            context.startActivity(intent)
+            context.startActivity(Intent.parseUri(uri, Intent.URI_INTENT_SCHEME))
         } catch (_: Throwable) {
-            Toast.makeText(context, R.string.home_developer_settings_unavailable, Toast.LENGTH_LONG).show()
+            try {
+                context.startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+            } catch (_: Throwable) {
+                Toast.makeText(context, R.string.home_developer_settings_unavailable, Toast.LENGTH_LONG).show()
+            }
         }
     }
 }

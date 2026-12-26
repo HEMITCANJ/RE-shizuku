@@ -15,9 +15,7 @@ import java.util.concurrent.TimeoutException
 class ShizukuManagerProvider : ShizukuProvider() {
 
     companion object {
-        private const val EXTRA_BINDER = "io.gitee.reshizuku.intent.extra.BINDER"
-        private const val EXTRA_BINDER_SHIZUKU = "moe.shizuku.privileged.api.intent.extra.BINDER"
-        private const val METHOD_SEND_BINDER = "sendBinder"
+        private const val EXTRA_BINDER = "moe.shizuku.privileged.api.intent.extra.BINDER"
         private const val METHOD_SEND_USER_SERVICE = "sendUserService"
     }
 
@@ -26,32 +24,14 @@ class ShizukuManagerProvider : ShizukuProvider() {
         return super.onCreate()
     }
 
-    private fun Bundle.getShizukuBinder(): android.os.IBinder? {
-        classLoader = BinderContainer::class.java.classLoader
-        return (getParcelable<BinderContainer>(EXTRA_BINDER_SHIZUKU)
-            ?: getParcelable<BinderContainer>(EXTRA_BINDER))?.binder
-    }
-
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
         if (extras == null) return null
 
-        if (method == METHOD_SEND_BINDER) {
-            return try {
-                val binder = extras.getShizukuBinder() ?: return null
-                val packageName = context?.packageName ?: return null
-                Shizuku.onBinderReceived(binder, packageName)
-                LOGGER.i("received Shizuku Binder from server")
-                Bundle()
-            } catch (e: Throwable) {
-                LOGGER.e(e, "receive Shizuku Binder")
-                null
-            }
-        }
-
         return if (method == METHOD_SEND_USER_SERVICE) {
             try {
+                extras.classLoader = BinderContainer::class.java.classLoader
                 val token = extras.getString(USER_SERVICE_ARG_TOKEN) ?: return null
-                val binder = extras.getShizukuBinder() ?: return null
+                val binder = extras.getParcelable<BinderContainer>(EXTRA_BINDER)?.binder ?: return null
 
                 val countDownLatch = CountDownLatch(1)
                 var reply: Bundle? = Bundle()
@@ -63,7 +43,7 @@ class ShizukuManagerProvider : ShizukuProvider() {
                             Shizuku.attachUserService(binder, bundleOf(
                                 USER_SERVICE_ARG_TOKEN to token
                             ))
-                            reply!!.putParcelable(EXTRA_BINDER_SHIZUKU, BinderContainer(Shizuku.getBinder()))
+                            reply!!.putParcelable(EXTRA_BINDER, BinderContainer(Shizuku.getBinder()))
                         } catch (e: Throwable) {
                             LOGGER.e(e, "attachUserService $token")
                             reply = null
