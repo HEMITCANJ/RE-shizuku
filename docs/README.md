@@ -5,6 +5,7 @@
 [![releases](https://shieldcn.dev/github/HEMITCANJ/RE-shizuku/release.svg?variant=outline&size=default&font=jetbrains-mono&color=176efd&valueColor=3576e2&labelTextColor=4e658a&statusDot=true)](https://github.com/HEMITCANJ/RE-shizuku/releases)
 [![license](https://shieldcn.dev/github/HEMITCANJ/RE-shizuku/license.svg?variant=outline&size=default&font=jetbrains-mono&color=176efd&valueColor=3576e2&labelTextColor=4e658a&statusDot=true)](https://github.com/HEMITCANJ/RE-shizuku)
 [![by](https://shieldcn.dev/badge/type-Shizuku-v13.6.0.svg?variant=outline&size=lg&font=jetbrains-mono&logo=github&color=176efd&valueColor=3576e2&labelTextColor=4e658a&height=34&fontSize=14&padX=11&iconSize=18&gap=9&labelGap=10&statusDot=true)](https://github.com/RikkaApps/Shizuku/releases/tag/v13.6.0)
+[![badge](https://shieldcn.dev/github/HEMITCANJ/RE-shizuku/stars.svg?variant=outline&mode=light&statusDot=true)](https://github.com/HEMITCANJ/RE-shizuku)
 
 **RE-shizuku** is a community fork of [Shizuku](https://github.com/RikkaApps/Shizuku). While keeping the core capabilities of the original project, we have redesigned the user interface and introduced a set of modern features and experimental improvements.
 
