@@ -4,6 +4,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
 import android.os.Process
+import android.provider.Settings
 import android.text.method.LinkMovementMethod
 import android.util.TypedValue
 import android.view.LayoutInflater
@@ -68,6 +69,22 @@ abstract class HomeActivity : AppBarActivity() {
         // Horizontal padding is now handled in XML (paddingStart/paddingEnd = 20dp)
         recyclerView.addEdgeSpacing(top = 4f, bottom = 4f, unit = TypedValue.COMPLEX_UNIT_DIP)
 
+        binding.closeUsbDebuggingOnStop.isChecked = ShizukuSettings.getPreferences().getBoolean(
+            ShizukuSettings.CLOSE_USB_DEBUGGING_ON_STOP,
+            false
+        )
+        binding.closeUsbDebuggingOnStop.setOnCheckedChangeListener { _, checked ->
+            ShizukuSettings.getPreferences().edit()
+                .putBoolean(ShizukuSettings.CLOSE_USB_DEBUGGING_ON_STOP, checked)
+                .apply()
+        }
+        binding.openWirelessDebugging.setOnClickListener {
+            openDeveloperSettings("intent:#Intent;component=com.android.settings/com.android.settings.inputmethod.InputMethodAndSubtypeEnablerActivity;S.:settings:show_fragment=com.android.settings.development.WirelessDebuggingFragment;end")
+        }
+        binding.openDeveloperTiles.setOnClickListener {
+            openDeveloperSettings("intent:#Intent;component=com.android.settings/com.android.settings.inputmethod.InputMethodAndSubtypeEnablerActivity;S.:settings:show_fragment=com.android.settings.development.qstile.DevelopmentTileConfigFragment;end")
+        }
+
         Shizuku.addBinderReceivedListenerSticky(binderReceivedListener)
         Shizuku.addBinderDeadListener(binderDeadListener)
     }
@@ -79,6 +96,18 @@ abstract class HomeActivity : AppBarActivity() {
 
     private fun checkServerStatus() {
         homeModel.reload()
+    }
+
+    private fun openDeveloperSettings(uri: String) {
+        try {
+            startActivity(Intent.parseUri(uri, Intent.URI_INTENT_SCHEME))
+        } catch (e: Throwable) {
+            try {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+            } catch (_: Throwable) {
+                android.widget.Toast.makeText(this, R.string.home_developer_settings_unavailable, android.widget.Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     override fun onDestroy() {
@@ -120,11 +149,37 @@ abstract class HomeActivity : AppBarActivity() {
                     return true
                 }
                 MaterialAlertDialogBuilder(this)
-                    .setMessage(R.string.dialog_stop_message)
+                    .setMessage(
+                        if (ShizukuSettings.getPreferences().getBoolean(ShizukuSettings.CLOSE_USB_DEBUGGING_ON_STOP, false))
+                            R.string.dialog_stop_close_usb_debugging
+                        else R.string.dialog_stop_message
+                    )
                     .setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
+                        val closeUsbDebugging = ShizukuSettings.getPreferences().getBoolean(
+                            ShizukuSettings.CLOSE_USB_DEBUGGING_ON_STOP,
+                            false
+                        )
+                        var usbDebuggingClosed = false
                         try {
+                            if (closeUsbDebugging
+                                && checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS) == android.content.pm.PackageManager.PERMISSION_GRANTED
+                            ) {
+                                usbDebuggingClosed = Settings.Global.putInt(contentResolver, Settings.Global.ADB_ENABLED, 0)
+                            }
                             Shizuku.exit()
                         } catch (e: Throwable) {
+                            try {
+                                Shizuku.exit()
+                            } catch (_: Throwable) {
+                            }
+                        }
+                        if (closeUsbDebugging && !usbDebuggingClosed) {
+                            val message = if (checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                                R.string.home_close_usb_debugging_permission_missing
+                            } else {
+                                R.string.home_close_usb_debugging_failed
+                            }
+                            android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show()
                         }
                     }
                     .setNegativeButton(android.R.string.cancel, null)

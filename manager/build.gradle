@@ -13,8 +13,8 @@ android {
     namespace 'moe.shizuku.manager'
     defaultConfig {
         applicationId "io.gitee.reshizuku"
-        versionCode rootProject.ext.versionCode
-        versionName rootProject.ext.versionName
+        versionCode 1
+        versionName '0.0.1b'
         externalNativeBuild {
             cmake {
                 arguments '-DANDROID_STL=none'

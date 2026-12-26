@@ -1,6 +1,15 @@
 <resources>
     <string name="app_name" translatable="false">REshizuku</string>
     <string name="home_dashboard_subtitle">Wireless debugging manager</string>
+    <string name="home_quick_actions">QUICK ACTIONS</string>
+    <string name="home_open_wireless_debugging">Wireless debugging</string>
+    <string name="home_open_developer_tiles">Developer tile configuration</string>
+    <string name="home_close_usb_debugging">Close USB debugging when stopping</string>
+    <string name="home_close_usb_debugging_summary">Reduce the time USB debugging stays enabled after Shizuku stops</string>
+    <string name="home_developer_settings_unavailable">This developer settings page is unavailable on this device.</string>
+    <string name="home_close_usb_debugging_failed">USB debugging could not be turned off. Check secure settings access.</string>
+    <string name="home_close_usb_debugging_permission_missing">USB debugging remains enabled because secure settings access is not granted.</string>
+    <string name="app_management_header">Shizuku access</string>
     <string name="home_section_overview">SERVICE &amp; TOOLS</string>
 
     <!-- To translators: you can leave your here -->
@@ -132,6 +141,7 @@ With %1$s, in any terminal app, you can connect to and interact with the shell r
     <!-- Stop -->
     <string name="action_stop">Stop Shizuku</string>
     <string name="dialog_stop_message">Shizuku service will be stopped.</string>
+    <string name="dialog_stop_close_usb_debugging">Also turn off USB debugging?</string>
 
     <!-- Notification -->
     <string name="notification_channel_service_status">Service start status</string>

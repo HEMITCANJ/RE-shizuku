@@ -2,6 +2,15 @@
 <resources>
     <string name="permission_label">使用 Shizuku</string>
     <string name="home_dashboard_subtitle">无线调试管理工具</string>
+    <string name="home_quick_actions">快捷操作</string>
+    <string name="home_open_wireless_debugging">无线 ADB</string>
+    <string name="home_open_developer_tiles">开发者磁贴配置</string>
+    <string name="home_close_usb_debugging">停止时关闭 USB 调试</string>
+    <string name="home_close_usb_debugging_summary">减少 Shizuku 停止后 USB 调试保持开启的时间</string>
+    <string name="home_developer_settings_unavailable">此设备不支持打开该开发者设置页面。</string>
+    <string name="home_close_usb_debugging_failed">无法关闭 USB 调试，请检查安全设置写入权限。</string>
+    <string name="home_close_usb_debugging_permission_missing">未授予安全设置写入权限，USB 调试仍保持开启。</string>
+    <string name="app_management_header">Shizuku 授权</string>
     <string name="home_section_overview">服务与工具</string>
     <string name="permission_description">允许应用使用 Shizuku。</string>
     <string name="home_status_service_is_running">%1$s 正在运行</string>
@@ -68,6 +77,7 @@
     <string name="home_wireless_adb_description"><![CDATA[在 Android 11 或更高版本上，您可以直接从您的设备启用无线调试并启动 Shizuku，无需连接到计算机。<p>请先查看分步骤指南。]]></string>
     <string name="action_stop">停止 Shizuku</string>
     <string name="dialog_stop_message">Shizuku 服务将被停止。</string>
+    <string name="dialog_stop_close_usb_debugging">同时关闭 USB 调试吗？</string>
     <string name="paring_code_is_wrong">配对码错误。</string>
     <string name="cannot_connect_port">无法连接至无线调试服务。</string>
     <string name="adb_pairing_requires_multi_window">请授予 Shizuku 悬浮窗权限，或使用分屏模式。</string>

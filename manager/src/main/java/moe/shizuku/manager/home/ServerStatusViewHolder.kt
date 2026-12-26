@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.color.MaterialColors
 import moe.shizuku.manager.R
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeServerStatusBinding
@@ -65,6 +67,22 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
         }
         textView.text = title.toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE)
         summaryView.text = summary.toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE)
+        val card = itemView as? MaterialCardView
+        if (ok) {
+            card?.setCardBackgroundColor(MaterialColors.getColor(itemView, R.attr.colorPrimaryContainer))
+            textView.setTextColor(MaterialColors.getColor(itemView, R.attr.colorOnPrimaryContainer))
+            summaryView.setTextColor(MaterialColors.getColor(itemView, R.attr.colorOnPrimaryContainer))
+            iconView.imageTintList = android.content.res.ColorStateList.valueOf(
+                MaterialColors.getColor(itemView, R.attr.colorOnPrimaryContainer)
+            )
+        } else {
+            card?.setCardBackgroundColor(MaterialColors.getColor(itemView, R.attr.colorSurfaceContainerLow))
+            textView.setTextColor(MaterialColors.getColor(itemView, android.R.attr.textColorPrimary))
+            summaryView.setTextColor(MaterialColors.getColor(itemView, android.R.attr.textColorSecondary))
+            iconView.imageTintList = android.content.res.ColorStateList.valueOf(
+                MaterialColors.getColor(itemView, R.attr.colorPrimary)
+            )
+        }
         if (TextUtils.isEmpty(summaryView.text)) {
             summaryView.visibility = View.GONE
         } else {

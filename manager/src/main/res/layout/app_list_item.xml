@@ -4,17 +4,17 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginStart="12dp"
-    android:layout_marginTop="4dp"
+    android:layout_marginTop="3dp"
     android:layout_marginEnd="12dp"
-    android:layout_marginBottom="4dp"
+    android:layout_marginBottom="3dp"
     android:background="@drawable/app_authorization_card"
     android:gravity="center_vertical"
-    android:minHeight="76dp"
+    android:minHeight="72dp"
     android:orientation="horizontal"
     android:paddingStart="@dimen/list_padding"
-    android:paddingTop="16dp"
+    android:paddingTop="13dp"
     android:paddingEnd="@dimen/list_padding"
-    android:paddingBottom="16dp"
+    android:paddingBottom="13dp"
     tools:ignore="UseCompoundDrawables">
 
     <ImageView

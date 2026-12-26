@@ -8,17 +8,44 @@
     android:orientation="vertical"
     android:paddingTop="?actionBarSize">
 
-    <TextView
-        android:id="@+id/authorized_count"
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="10dp"
-        android:textAppearance="?textAppearanceTitleMedium"
-        android:textColor="?android:textColorSecondary"
-        tools:text="Authorized apps" />
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
+        app:cardBackgroundColor="?colorPrimaryContainer"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_management_header"
+                android:textColor="?colorOnPrimaryContainer"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/authorized_count"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:textAppearance="?textAppearanceHeadlineSmall"
+                android:textColor="?colorOnPrimaryContainer"
+                android:fontFamily="sans-serif-medium"
+                tools:text="4 apps authorized" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
@@ -26,12 +53,14 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="8dp"
+        app:boxBackgroundColor="?colorSurfaceContainerLow"
         app:boxBackgroundMode="filled"
         app:boxCornerRadiusBottomEnd="20dp"
         app:boxCornerRadiusBottomStart="20dp"
         app:boxCornerRadiusTopEnd="20dp"
         app:boxCornerRadiusTopStart="20dp"
-        app:hintEnabled="false">
+        app:hintEnabled="false"
+        app:startIconDrawable="@drawable/ic_search_24dp">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/search"
