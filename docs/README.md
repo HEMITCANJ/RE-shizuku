@@ -2,7 +2,7 @@
 
 [简体中文](README_ZH.md) | [English](README.md)
 
-[![badge](https://shieldcn.dev/github/HEMITCANJ/RE-shizuku/release.svg?variant=outline&size=default&theme=blue&font=jetbrains-mono&statusDot=true)](https://github.com/HEMITCANJ/RE-shizuku/releases)
+[![badge](https://shieldcn.dev/github/HEMITCANJ/RE-shizuku/release.svg?variant=outline&size=default&font=jetbrains-mono&color=176efd&valueColor=3576e2&labelTextColor=4e658a&statusDot=true)](https://github.com/HEMITCANJ/RE-shizuku/releases)
 [![License](https://img.shields.io/github/license/HEMITCANJ/RE-shizuku)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84.svg)](https://www.android.com/)
 
