@@ -1,6 +1,6 @@
 # RE-shizuku
 
-[简体中文](README_ZH.md) | [English](README_EN.md)
+[简体中文](README_ZH.md) | [English](README.md)
 
 [![GitHub release](https://img.shields.io/github/v/release/HEMITCANJ/RE-shizuku?include_prereleases&label=release)](https://github.com/HEMITCANJ/RE-shizuku/releases)
 [![License](https://img.shields.io/github/license/HEMITCANJ/RE-shizuku)](LICENSE)
