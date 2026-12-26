@@ -5,6 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Process
 import android.provider.Settings
+import android.graphics.drawable.Animatable
+import android.graphics.drawable.Drawable
 import android.text.method.LinkMovementMethod
 import android.util.TypedValue
 import android.view.LayoutInflater
@@ -48,6 +50,17 @@ abstract class HomeActivity : AppBarActivity() {
         val binding = HomeActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        val backgroundPath = ShizukuSettings.getPreferences().getString(ShizukuSettings.CUSTOM_BACKGROUND_PATH, null)
+        if (!backgroundPath.isNullOrBlank()) {
+            runCatching {
+                Drawable.createFromPath(backgroundPath)?.let { drawable ->
+                    binding.customBackground.setImageDrawable(drawable)
+                    binding.customBackground.visibility = android.view.View.VISIBLE
+                    (drawable as? Animatable)?.start()
+                }
+            }
+        }
+
         homeModel.serviceStatus.observe(this) {
             if (it.status == Status.SUCCESS) {
                 val status = homeModel.serviceStatus.value?.data ?: return@observe
@@ -63,6 +76,11 @@ abstract class HomeActivity : AppBarActivity() {
 
         val recyclerView = binding.list
         recyclerView.adapter = adapter
+        val cardOpacity = ShizukuSettings.getPreferences().getString(ShizukuSettings.CARD_OPACITY, "100")!!.toFloat() / 100f
+        recyclerView.addOnChildAttachStateChangeListener(object : androidx.recyclerview.widget.RecyclerView.OnChildAttachStateChangeListener {
+            override fun onChildViewAttachedToWindow(view: android.view.View) { view.alpha = cardOpacity }
+            override fun onChildViewDetachedFromWindow(view: android.view.View) = Unit
+        })
         recyclerView.fixEdgeEffect()
         recyclerView.addEdgeSpacing(top = 12f, bottom = 12f, left = 12f, right = 12f, unit = TypedValue.COMPLEX_UNIT_DIP)
 

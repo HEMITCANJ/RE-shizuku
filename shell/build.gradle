@@ -6,8 +6,8 @@ plugins {
 android {
     namespace 'rikka.shizuku.shell'
     defaultConfig {
-        versionCode 1
-        versionName '0.0.1b'
+        versionCode 2
+        versionName '0.0.1b2'
     }
     buildTypes {
         debug {

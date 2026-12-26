@@ -8,20 +8,33 @@
     android:paddingTop="?actionBarSize"
     android:orientation="vertical">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@android:id/list"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingStart="0dp"
-        android:paddingTop="0dp"
-        android:paddingEnd="0dp"
-        android:paddingBottom="24dp"
-        android:scrollbarStyle="insideOverlay"
-        android:scrollbars="vertical"
-        app:fitsSystemWindowsInsets="bottom"
-        app:layoutManager="@string/main_layout_manager"
-        tools:listitem="@layout/home_item_container" />
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/custom_background"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@android:id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="0dp"
+            android:paddingTop="0dp"
+            android:paddingEnd="0dp"
+            android:paddingBottom="24dp"
+            android:scrollbarStyle="insideOverlay"
+            android:scrollbars="vertical"
+            app:fitsSystemWindowsInsets="bottom"
+            app:layoutManager="@string/main_layout_manager"
+            tools:listitem="@layout/home_item_container" />
+    </FrameLayout>
 
 </LinearLayout>

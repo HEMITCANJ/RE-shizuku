@@ -2,6 +2,9 @@ package moe.shizuku.manager.settings
 
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
+import android.graphics.Typeface
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.text.TextUtils
@@ -30,10 +33,16 @@ import rikka.recyclerview.fixEdgeEffect
 import rikka.shizuku.manager.ShizukuLocales
 import rikka.widget.borderview.BorderRecyclerView
 import java.util.*
+import java.io.File
+import java.io.FileOutputStream
 import moe.shizuku.manager.ShizukuSettings.LANGUAGE as KEY_LANGUAGE
 import moe.shizuku.manager.ShizukuSettings.NIGHT_MODE as KEY_NIGHT_MODE
 
 class SettingsFragment : PreferenceFragmentCompat() {
+
+    private val filePicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) importSelectedFile(uri)
+    }
 
     private lateinit var languagePreference: ListPreference
     private lateinit var nightModePreference: IntegerSimpleMenuPreference
@@ -60,6 +69,25 @@ class SettingsFragment : PreferenceFragmentCompat() {
         translationPreference = findPreference("translation")!!
         translationContributorsPreference = findPreference("translation_contributors")!!
         useSystemColorPreference = findPreference(KEY_USE_SYSTEM_COLOR)!!
+
+        findPreference<Preference>("custom_background")?.setOnPreferenceClickListener {
+            filePicker.launch(arrayOf("image/png", "image/gif"))
+            true
+        }
+        findPreference<Preference>("custom_font")?.setOnPreferenceClickListener {
+            filePicker.launch(arrayOf("font/ttf", "font/otf", "application/x-font-ttf", "application/x-font-opentype", "application/octet-stream"))
+            true
+        }
+        findPreference<ListPreference>("card_opacity")?.apply {
+            value = ShizukuSettings.getPreferences().getString("card_opacity", "100")
+            onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
+                if (newValue is String) {
+                    ShizukuSettings.getPreferences().edit().putString("card_opacity", newValue).apply()
+                    activity?.recreate()
+                }
+                true
+            }
+        }
 
         val componentName = ComponentName(context.packageName, BootCompleteReceiver::class.java.name)
 
@@ -137,6 +165,26 @@ class SettingsFragment : PreferenceFragmentCompat() {
             translationContributorsPreference.summary = contributors
         } else {
             translationContributorsPreference.isVisible = false
+        }
+    }
+
+    private fun importSelectedFile(uri: Uri) {
+        val isBackground = requireActivity().contentResolver.getType(uri)?.startsWith("image/") == true
+        val suffix = if (isBackground) "background" else "font"
+        try {
+            val target = File(requireContext().filesDir, "custom-$suffix")
+            requireActivity().contentResolver.openInputStream(uri)?.use { input ->
+                FileOutputStream(target).use { output -> input.copyTo(output) }
+            } ?: return
+            if (isBackground) {
+                ShizukuSettings.getPreferences().edit().putString(ShizukuSettings.CUSTOM_BACKGROUND_PATH, target.absolutePath).apply()
+            } else {
+                Typeface.createFromFile(target)
+                ShizukuSettings.getPreferences().edit().putString(ShizukuSettings.CUSTOM_FONT_PATH, target.absolutePath).apply()
+            }
+            activity?.recreate()
+        } catch (e: Exception) {
+            android.widget.Toast.makeText(requireContext(), R.string.settings_custom_file_invalid, android.widget.Toast.LENGTH_LONG).show()
         }
     }
 

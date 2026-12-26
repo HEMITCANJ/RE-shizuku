@@ -3,9 +3,11 @@ package moe.shizuku.manager.app
 import android.content.res.Resources
 import android.content.res.Resources.Theme
 import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Build
 import androidx.annotation.RequiresApi
 import moe.shizuku.manager.R
+import moe.shizuku.manager.ShizukuSettings
 import rikka.core.res.isNight
 import rikka.core.res.resolveColor
 import rikka.material.app.MaterialActivity
@@ -25,6 +27,17 @@ abstract class AppActivity : MaterialActivity() {
         }
 
         theme.applyStyle(ThemeHelper.getThemeStyleRes(this), true)
+    }
+
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+    }
+
+    protected fun applyCustomFont(view: android.view.View = window.decorView) {
+        val fontPath = ShizukuSettings.getPreferences().getString(ShizukuSettings.CUSTOM_FONT_PATH, null)
+        if (!fontPath.isNullOrBlank()) {
+            runCatching { view.setTypefaceRecursively(Typeface.createFromFile(fontPath)) }
+        }
     }
 
     @RequiresApi(Build.VERSION_CODES.M)
@@ -57,5 +70,12 @@ abstract class AppActivity : MaterialActivity() {
             finish()
         }
         return true
+    }
+}
+
+private fun android.view.View.setTypefaceRecursively(font: Typeface) {
+    if (this is android.widget.TextView) setTypeface(font)
+    if (this is android.view.ViewGroup) {
+        for (index in 0 until childCount) getChildAt(index).setTypefaceRecursively(font)
     }
 }
