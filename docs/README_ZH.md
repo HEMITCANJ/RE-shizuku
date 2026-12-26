@@ -5,6 +5,7 @@
 [![releases](https://shieldcn.dev/github/HEMITCANJ/RE-shizuku/release.svg?variant=outline&size=default&font=jetbrains-mono&color=176efd&valueColor=3576e2&labelTextColor=4e658a&statusDot=true)](https://github.com/HEMITCANJ/RE-shizuku/releases)
 [![license](https://shieldcn.dev/github/HEMITCANJ/RE-shizuku/license.svg?variant=outline&size=default&font=jetbrains-mono&color=176efd&valueColor=3576e2&labelTextColor=4e658a&statusDot=true)](https://github.com/HEMITCANJ/RE-shizuku)
 [![by](https://shieldcn.dev/badge/type-Shizuku-v13.6.0.svg?variant=outline&size=lg&font=jetbrains-mono&logo=github&color=176efd&valueColor=3576e2&labelTextColor=4e658a&height=34&fontSize=14&padX=11&iconSize=18&gap=9&labelGap=10&statusDot=true)](https://github.com/RikkaApps/Shizuku/releases/tag/v13.6.0)
+[![badge](https://shieldcn.dev/github/HEMITCANJ/RE-shizuku/stars.svg?variant=outline&mode=light&statusDot=true)](https://github.com/HEMITCANJ/RE-shizuku)
 
 
 **RE-shizuku** 是 [Shizuku](https://github.com/RikkaApps/Shizuku) 的社区分支版本。在保留原版核心能力的基础上，我们对界面与交互体验进行了重新设计，并加入了一系列现代化功能与实验性特性。
