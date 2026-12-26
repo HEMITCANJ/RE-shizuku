@@ -3,7 +3,7 @@
 [简体中文](README_ZH.md) | [English](README.md)
 
 [![badge](https://shieldcn.dev/github/HEMITCANJ/RE-shizuku/release.svg?variant=outline&size=default&font=jetbrains-mono&color=176efd&valueColor=3576e2&labelTextColor=4e658a&statusDot=true)](https://github.com/HEMITCANJ/RE-shizuku/releases)
-[![License](https://img.shields.io/github/license/HEMITCANJ/RE-shizuku)](LICENSE)
+[![badge](https://shieldcn.dev/github/HEMITCANJ/RE-shizuku/license.svg?variant=outline&size=default&font=jetbrains-mono&color=176efd&valueColor=3576e2&labelTextColor=4e658a&statusDot=true)](https://github.com/HEMITCANJ/RE-shizuku)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84.svg)](https://www.android.com/)
 
 **RE-shizuku** is a community fork of [Shizuku](https://github.com/RikkaApps/Shizuku). While keeping the core capabilities of the original project, we have redesigned the user interface and introduced a set of modern features and experimental improvements.
