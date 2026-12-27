@@ -2,6 +2,7 @@ package moe.shizuku.manager.home
 
 import android.graphics.Color
 import com.google.android.material.card.MaterialCardView
+import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 
 internal fun MaterialCardView.applyConfiguredOpacity() {
