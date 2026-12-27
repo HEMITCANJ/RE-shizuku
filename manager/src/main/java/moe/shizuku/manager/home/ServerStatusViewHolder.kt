@@ -78,7 +78,7 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
             foreground = if (luminance > 0.58) android.graphics.Color.BLACK else android.graphics.Color.WHITE
         }
         card?.setCardBackgroundColor(background)
-        card?.applyConfiguredOpacity()
+        card?.applyConfiguredOpacity(background)
         textView.setTextColor(foreground)
         summaryView.setTextColor(foreground)
         iconView.imageTintList = android.content.res.ColorStateList.valueOf(foreground)

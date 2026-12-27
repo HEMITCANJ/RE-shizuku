@@ -53,14 +53,53 @@ abstract class AppActivity : MaterialActivity() {
         val basePrimary = if (hasPrimary) {
             if (primary.resourceId != 0) runCatching { resources.getColor(primary.resourceId, theme) }.getOrDefault(primary.data) else primary.data
         } else Int.MIN_VALUE
+        fun withAlpha(color: Int, alpha: Int) = (color and 0x00ffffff) or (alpha shl 24)
         when (view) {
+            is com.google.android.material.materialswitch.MaterialSwitch -> {
+                val onSurface = com.google.android.material.color.MaterialColors.getColor(
+                    view, com.google.android.material.R.attr.colorOnSurfaceVariant, Color.GRAY
+                )
+                view.thumbTintList = ColorStateList(
+                    arrayOf(
+                        intArrayOf(-android.R.attr.state_enabled),
+                        intArrayOf(android.R.attr.state_checked),
+                        intArrayOf()
+                    ),
+                    intArrayOf(
+                        withAlpha(onSurface, 0x61),
+                        ThemeHelper.getCustomThemeColor(),
+                        onSurface
+                    )
+                )
+                view.trackTintList = ColorStateList(
+                    arrayOf(
+                        intArrayOf(-android.R.attr.state_enabled),
+                        intArrayOf(android.R.attr.state_checked),
+                        intArrayOf()
+                    ),
+                    intArrayOf(
+                        withAlpha(onSurface, 0x1f),
+                        withAlpha(ThemeHelper.getCustomThemeColor(), 0x8a),
+                        withAlpha(onSurface, 0x52)
+                    )
+                )
+            }
             is com.google.android.material.button.MaterialButton -> {
-                view.backgroundTintList = tint
                 val color = ThemeHelper.getCustomThemeColor()
                 val luminance = (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255.0
                 val contentColor = if (luminance > 0.58) Color.BLACK else Color.WHITE
-                view.iconTint = ColorStateList.valueOf(contentColor)
-                view.setTextColor(contentColor)
+                val disabled = intArrayOf(-android.R.attr.state_enabled)
+                val normal = intArrayOf()
+                view.backgroundTintList = ColorStateList(
+                    arrayOf(disabled, normal),
+                    intArrayOf(withAlpha(color, 0x1f), color)
+                )
+                val contentTint = ColorStateList(
+                    arrayOf(disabled, normal),
+                    intArrayOf(withAlpha(contentColor, 0x61), contentColor)
+                )
+                view.iconTint = contentTint
+                view.setTextColor(contentTint)
             }
             is CompoundButton -> view.buttonTintList = tint
             is ImageView -> if (view.imageTintList?.defaultColor == basePrimary) view.imageTintList = tint

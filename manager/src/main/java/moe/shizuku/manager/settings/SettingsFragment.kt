@@ -350,12 +350,12 @@ class SettingsFragment : PreferenceFragmentCompat() {
                 }
                 val surface = com.google.android.material.color.MaterialColors.getColor(view, com.google.android.material.R.attr.colorSurfaceContainerLow)
                 val shape = GradientDrawable().apply {
-                    shape = GradientDrawable.RECTANGLE
+                    this.shape = GradientDrawable.RECTANGLE
                     cornerRadius = radius
                     setColor(surface)
                 }
                 val mask = GradientDrawable().apply {
-                    shape = GradientDrawable.RECTANGLE
+                    this.shape = GradientDrawable.RECTANGLE
                     cornerRadius = radius
                     setColor(Color.WHITE)
                 }
