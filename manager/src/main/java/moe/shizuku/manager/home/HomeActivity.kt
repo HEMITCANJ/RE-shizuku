@@ -31,6 +31,9 @@ import rikka.shizuku.Shizuku
 
 abstract class HomeActivity : AppBarActivity() {
 
+    private var appliedThemeKey: String? = null
+    private lateinit var homeRecyclerView: androidx.recyclerview.widget.RecyclerView
+
     private val binderReceivedListener = Shizuku.OnBinderReceivedListener {
         checkServerStatus()
         appsModel.load()
@@ -46,6 +49,8 @@ abstract class HomeActivity : AppBarActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        appliedThemeKey = moe.shizuku.manager.app.ThemeHelper.getTheme(this) +
+                moe.shizuku.manager.app.ThemeHelper.getColorThemeKey()
 
         val binding = HomeActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -75,10 +80,13 @@ abstract class HomeActivity : AppBarActivity() {
         }
 
         val recyclerView = binding.list
+        homeRecyclerView = recyclerView
         recyclerView.adapter = adapter
-        val cardOpacity = ShizukuSettings.getPreferences().getString(ShizukuSettings.CARD_OPACITY, "100")!!.toFloat() / 100f
         recyclerView.addOnChildAttachStateChangeListener(object : androidx.recyclerview.widget.RecyclerView.OnChildAttachStateChangeListener {
-            override fun onChildViewAttachedToWindow(view: android.view.View) { view.alpha = cardOpacity }
+            override fun onChildViewAttachedToWindow(view: android.view.View) {
+                applyCustomAccent(view)
+                if (view is com.google.android.material.card.MaterialCardView) view.applyConfiguredOpacity()
+            }
             override fun onChildViewDetachedFromWindow(view: android.view.View) = Unit
         })
         recyclerView.fixEdgeEffect()
@@ -90,6 +98,18 @@ abstract class HomeActivity : AppBarActivity() {
 
     override fun onResume() {
         super.onResume()
+        val currentThemeKey = moe.shizuku.manager.app.ThemeHelper.getTheme(this) +
+                moe.shizuku.manager.app.ThemeHelper.getColorThemeKey()
+        if (appliedThemeKey != null && appliedThemeKey != currentThemeKey) {
+            appliedThemeKey = currentThemeKey
+            recreate()
+            return
+        }
+        for (index in 0 until homeRecyclerView.childCount) {
+            val child = homeRecyclerView.getChildAt(index)
+            applyCustomAccent(child)
+            if (child is com.google.android.material.card.MaterialCardView) child.applyConfiguredOpacity()
+        }
         checkServerStatus()
     }
 

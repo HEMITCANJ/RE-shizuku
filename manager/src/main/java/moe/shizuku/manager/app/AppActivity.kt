@@ -4,7 +4,12 @@ import android.content.res.Resources
 import android.content.res.Resources.Theme
 import android.graphics.Color
 import android.graphics.Typeface
+import android.content.res.ColorStateList
 import android.os.Build
+import android.view.View
+import android.view.ViewGroup
+import android.widget.CompoundButton
+import android.widget.ImageView
 import androidx.annotation.RequiresApi
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
@@ -15,7 +20,7 @@ import rikka.material.app.MaterialActivity
 abstract class AppActivity : MaterialActivity() {
 
     override fun computeUserThemeKey(): String {
-        return ThemeHelper.getTheme(this) + ThemeHelper.isUsingSystemColor()
+        return ThemeHelper.getTheme(this) + ThemeHelper.getColorThemeKey()
     }
 
     override fun onApplyUserThemeResource(theme: Theme, isDecorView: Boolean) {
@@ -33,10 +38,36 @@ abstract class AppActivity : MaterialActivity() {
         super.onCreate(savedInstanceState)
     }
 
-    protected fun applyCustomFont(view: android.view.View = window.decorView) {
+    fun applyCustomFont(view: android.view.View = window.decorView) {
         val fontPath = ShizukuSettings.getPreferences().getString(ShizukuSettings.CUSTOM_FONT_PATH, null)
         if (!fontPath.isNullOrBlank()) {
             runCatching { view.setTypefaceRecursively(Typeface.createFromFile(fontPath)) }
+        }
+    }
+
+    fun applyCustomAccent(view: View) {
+        if (!ThemeHelper.hasCustomThemeColor()) return
+        val tint = ColorStateList.valueOf(ThemeHelper.getCustomThemeColor())
+        val primary = android.util.TypedValue()
+        val hasPrimary = theme.resolveAttribute(com.google.android.material.R.attr.colorPrimary, primary, true)
+        val basePrimary = if (hasPrimary) {
+            if (primary.resourceId != 0) runCatching { resources.getColor(primary.resourceId, theme) }.getOrDefault(primary.data) else primary.data
+        } else Int.MIN_VALUE
+        when (view) {
+            is com.google.android.material.button.MaterialButton -> {
+                view.backgroundTintList = tint
+                val color = ThemeHelper.getCustomThemeColor()
+                val luminance = (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255.0
+                val contentColor = if (luminance > 0.58) Color.BLACK else Color.WHITE
+                view.iconTint = ColorStateList.valueOf(contentColor)
+                view.setTextColor(contentColor)
+            }
+            is CompoundButton -> view.buttonTintList = tint
+            is ImageView -> if (view.imageTintList?.defaultColor == basePrimary) view.imageTintList = tint
+            is android.widget.TextView -> if (view.currentTextColor == basePrimary) view.setTextColor(tint)
+        }
+        if (view is ViewGroup) {
+            for (index in 0 until view.childCount) applyCustomAccent(view.getChildAt(index))
         }
     }
 

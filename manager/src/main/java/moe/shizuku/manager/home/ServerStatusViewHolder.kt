@@ -70,8 +70,15 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
         val card = itemView as? MaterialCardView
         val backgroundAttr = if (ok) R.attr.homeStatusReadyBackground else R.attr.homeStatusErrorBackground
         val foregroundAttr = if (ok) R.attr.homeStatusReadyForeground else R.attr.homeStatusErrorForeground
-        val foreground = MaterialColors.getColor(itemView, foregroundAttr)
-        card?.setCardBackgroundColor(MaterialColors.getColor(itemView, backgroundAttr))
+        var background = MaterialColors.getColor(itemView, backgroundAttr)
+        var foreground = MaterialColors.getColor(itemView, foregroundAttr)
+        if (ok && moe.shizuku.manager.app.ThemeHelper.hasCustomThemeColor()) {
+            background = moe.shizuku.manager.app.ThemeHelper.getCustomThemeColor()
+            val luminance = (0.299 * android.graphics.Color.red(background) + 0.587 * android.graphics.Color.green(background) + 0.114 * android.graphics.Color.blue(background)) / 255.0
+            foreground = if (luminance > 0.58) android.graphics.Color.BLACK else android.graphics.Color.WHITE
+        }
+        card?.setCardBackgroundColor(background)
+        card?.applyConfiguredOpacity()
         textView.setTextColor(foreground)
         summaryView.setTextColor(foreground)
         iconView.imageTintList = android.content.res.ColorStateList.valueOf(foreground)

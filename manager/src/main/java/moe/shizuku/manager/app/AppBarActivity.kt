@@ -43,6 +43,7 @@ abstract class AppBarActivity : AppActivity() {
         layoutInflater.inflate(layoutResID, rootView, true)
         rootView.bringChildToFront(toolbarContainer)
         applyCustomFont(rootView)
+        applyCustomAccent(rootView)
     }
 
     override fun setContentView(view: View?) {
@@ -52,6 +53,7 @@ abstract class AppBarActivity : AppActivity() {
     override fun setContentView(view: View?, params: ViewGroup.LayoutParams?) {
         rootView.addView(view, 0, params)
         view?.let { applyCustomFont(it) }
+        view?.let { applyCustomAccent(it) }
     }
 
     @RequiresApi(Build.VERSION_CODES.M)

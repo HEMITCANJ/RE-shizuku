@@ -18,6 +18,7 @@ public class ThemeHelper {
     public static final String KEY_LIGHT_THEME = "light_theme";
     public static final String KEY_BLACK_NIGHT_THEME = "black_night_theme";
     public static final String KEY_USE_SYSTEM_COLOR = "use_system_color";
+    public static final String KEY_CUSTOM_THEME_COLOR = "custom_theme_color";
 
     public static boolean isBlackNightTheme(Context context) {
         return ShizukuSettings.getPreferences().getBoolean(KEY_BLACK_NIGHT_THEME, EnvironmentUtils.isWatch(context));
@@ -25,7 +26,20 @@ public class ThemeHelper {
 
     public static boolean isUsingSystemColor() {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                && !hasCustomThemeColor()
                 && ShizukuSettings.getPreferences().getBoolean(KEY_USE_SYSTEM_COLOR, false);
+    }
+
+    public static boolean hasCustomThemeColor() {
+        return ShizukuSettings.getPreferences().contains(KEY_CUSTOM_THEME_COLOR);
+    }
+
+    public static int getCustomThemeColor() {
+        return ShizukuSettings.getPreferences().getInt(KEY_CUSTOM_THEME_COLOR, 0);
+    }
+
+    public static String getColorThemeKey() {
+        return hasCustomThemeColor() ? "custom:" + getCustomThemeColor() : "system:" + isUsingSystemColor();
     }
 
     public static String getTheme(Context context) {

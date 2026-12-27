@@ -4,6 +4,10 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Typeface
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -11,16 +15,22 @@ import android.text.TextUtils
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.SeekBar
+import android.widget.TextView
 import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.preference.*
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.KEEP_START_ON_BOOT
 import moe.shizuku.manager.app.ThemeHelper
 import moe.shizuku.manager.app.ThemeHelper.KEY_BLACK_NIGHT_THEME
 import moe.shizuku.manager.app.ThemeHelper.KEY_USE_SYSTEM_COLOR
+import moe.shizuku.manager.app.ThemeHelper.KEY_CUSTOM_THEME_COLOR
 import moe.shizuku.manager.ktx.isComponentEnabled
 import moe.shizuku.manager.ktx.setComponentEnabled
 import moe.shizuku.manager.ktx.toHtml
@@ -40,8 +50,19 @@ import moe.shizuku.manager.ShizukuSettings.NIGHT_MODE as KEY_NIGHT_MODE
 
 class SettingsFragment : PreferenceFragmentCompat() {
 
-    private val filePicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) importSelectedFile(uri)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        (activity as? moe.shizuku.manager.app.AppActivity)?.let {
+            it.applyCustomFont(view)
+            it.applyCustomAccent(view)
+        }
+    }
+
+    private val backgroundPicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) importSelectedFile(uri, true)
+    }
+    private val fontPicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) importSelectedFile(uri, false)
     }
 
     private lateinit var languagePreference: ListPreference
@@ -71,12 +92,23 @@ class SettingsFragment : PreferenceFragmentCompat() {
         useSystemColorPreference = findPreference(KEY_USE_SYSTEM_COLOR)!!
 
         findPreference<Preference>("custom_background")?.setOnPreferenceClickListener {
-            filePicker.launch(arrayOf("image/png", "image/gif"))
+            backgroundPicker.launch(arrayOf("image/png", "image/gif"))
             true
         }
         findPreference<Preference>("custom_font")?.setOnPreferenceClickListener {
-            filePicker.launch(arrayOf("font/ttf", "font/otf", "application/x-font-ttf", "application/x-font-opentype", "application/octet-stream"))
+            fontPicker.launch(arrayOf("font/ttf", "font/otf", "application/x-font-ttf", "application/x-font-opentype", "application/octet-stream"))
             true
+        }
+        findPreference<Preference>(KEY_CUSTOM_THEME_COLOR)?.apply {
+            summary = if (ThemeHelper.hasCustomThemeColor()) {
+                String.format("#%06X", 0xFFFFFF and ThemeHelper.getCustomThemeColor())
+            } else {
+                getString(R.string.settings_custom_theme_color_summary)
+            }
+            setOnPreferenceClickListener {
+                showThemeColorPicker()
+                true
+            }
         }
         findPreference<ListPreference>("card_opacity")?.apply {
             value = ShizukuSettings.getPreferences().getString("card_opacity", "100")
@@ -143,9 +175,9 @@ class SettingsFragment : PreferenceFragmentCompat() {
             useSystemColorPreference.onPreferenceChangeListener =
                 Preference.OnPreferenceChangeListener { _: Preference?, value: Any? ->
                     if (value is Boolean) {
-                        if (ThemeHelper.isUsingSystemColor() != value) {
-                            activity?.recreate()
-                        }
+                        ShizukuSettings.getPreferences().edit().putBoolean(KEY_USE_SYSTEM_COLOR, value).apply()
+                        if (value) ShizukuSettings.getPreferences().edit().remove(KEY_CUSTOM_THEME_COLOR).apply()
+                        activity?.recreate()
                     }
                     true
                 }
@@ -168,8 +200,116 @@ class SettingsFragment : PreferenceFragmentCompat() {
         }
     }
 
-    private fun importSelectedFile(uri: Uri) {
-        val isBackground = requireActivity().contentResolver.getType(uri)?.startsWith("image/") == true
+    private fun showThemeColorPicker() {
+        val context = requireContext()
+        val density = resources.displayMetrics.density
+        fun dp(value: Int) = (value * density + 0.5f).toInt()
+
+        val presets = intArrayOf(
+            Color.rgb(83, 109, 206), Color.rgb(33, 150, 243), Color.rgb(0, 150, 136), Color.rgb(76, 175, 80),
+            Color.rgb(255, 152, 0), Color.rgb(244, 67, 54), Color.rgb(233, 30, 99), Color.rgb(156, 39, 176)
+        )
+        val initial = if (ThemeHelper.hasCustomThemeColor()) ThemeHelper.getCustomThemeColor()
+            else com.google.android.material.color.MaterialColors.getColor(
+                requireActivity().window.decorView, com.google.android.material.R.attr.colorPrimary
+            )
+        val hsv = FloatArray(3).also { Color.colorToHSV(initial, it) }
+        val root = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(24), dp(8), dp(24), dp(8))
+        }
+        val preview = TextView(context).apply {
+            gravity = android.view.Gravity.CENTER
+            textSize = 16f
+            setTextColor(Color.WHITE)
+            setPadding(dp(12), 0, dp(12), 0)
+            layoutParams = LinearLayout.LayoutParams(-1, dp(48)).apply { bottomMargin = dp(12) }
+        }
+        root.addView(preview)
+        val sliderRows = ArrayList<Pair<TextView, SeekBar>>()
+        val valueLabels = listOf(R.string.settings_color_hue, R.string.settings_color_saturation, R.string.settings_color_brightness)
+        for (index in 0..2) {
+            val row = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+            val label = TextView(context).apply { text = getString(valueLabels[index]); textSize = 13f }
+            val seek = SeekBar(context).apply {
+                max = if (index == 0) 359 else 100
+                progress = if (index == 0) hsv[index].toInt().coerceIn(0, 359) else (hsv[index] * 100).toInt()
+            }
+            row.addView(label)
+            row.addView(seek)
+            root.addView(row)
+            sliderRows.add(label to seek)
+        }
+        fun currentColor() = Color.HSVToColor(hsv)
+        fun updatePreview() {
+            val color = currentColor()
+            preview.text = String.format("#%06X", 0xFFFFFF and color)
+            preview.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = dp(12).toFloat()
+                setColor(color)
+            }
+        }
+        fun setColor(color: Int) {
+            Color.colorToHSV(color, hsv)
+            sliderRows.forEachIndexed { index, pair ->
+                pair.second.progress = if (index == 0) hsv[index].toInt().coerceIn(0, 359) else (hsv[index] * 100).toInt()
+            }
+            updatePreview()
+        }
+        val swatchRows = listOf(0..3, 4..7)
+        swatchRows.forEach { range ->
+            val row = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER
+                layoutParams = LinearLayout.LayoutParams(-1, dp(48))
+            }
+            range.forEach { index ->
+                val swatch = View(context).apply {
+                    contentDescription = String.format("#%06X", 0xFFFFFF and presets[index])
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        setColor(presets[index])
+                        setStroke(dp(1), 0x55808080)
+                    }
+                    setOnClickListener { setColor(presets[index]) }
+                }
+                row.addView(swatch, LinearLayout.LayoutParams(dp(32), dp(32)).apply {
+                    marginStart = dp(8); marginEnd = dp(8)
+                })
+            }
+            root.addView(row)
+        }
+        sliderRows.forEachIndexed { index, pair ->
+            pair.second.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                    hsv[index] = if (index == 0) progress.toFloat() else progress / 100f
+                    updatePreview()
+                }
+                override fun onStartTrackingTouch(seekBar: SeekBar?) = Unit
+                override fun onStopTrackingTouch(seekBar: SeekBar?) = Unit
+            })
+        }
+        updatePreview()
+        MaterialAlertDialogBuilder(context)
+            .setTitle(R.string.settings_custom_theme_color)
+            .setView(root)
+            .setNeutralButton(R.string.settings_color_reset) { _, _ ->
+                ShizukuSettings.getPreferences().edit().remove(KEY_CUSTOM_THEME_COLOR).apply()
+                activity?.recreate()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                ShizukuSettings.getPreferences().edit()
+                    .putInt(KEY_CUSTOM_THEME_COLOR, currentColor())
+                    .putBoolean(KEY_USE_SYSTEM_COLOR, false)
+                    .apply()
+                activity?.recreate()
+            }
+            .show()
+    }
+
+    private fun importSelectedFile(uri: Uri, isBackground: Boolean) {
         val suffix = if (isBackground) "background" else "font"
         try {
             val target = File(requireContext().filesDir, "custom-$suffix")
@@ -196,6 +336,40 @@ class SettingsFragment : PreferenceFragmentCompat() {
         val recyclerView = super.onCreateRecyclerView(inflater, parent, savedInstanceState) as BorderRecyclerView
         recyclerView.fixEdgeEffect()
         recyclerView.addEdgeSpacing(bottom = 8f, unit = TypedValue.COMPLEX_UNIT_DIP)
+        val density = recyclerView.resources.displayMetrics.density
+        val radius = 16f * density
+        recyclerView.setPadding(
+            recyclerView.paddingLeft + (8f * density).toInt(), recyclerView.paddingTop,
+            recyclerView.paddingRight + (8f * density).toInt(), recyclerView.paddingBottom
+        )
+        recyclerView.addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
+            override fun onChildViewAttachedToWindow(view: View) {
+                (activity as? moe.shizuku.manager.app.AppActivity)?.let {
+                    it.applyCustomFont(view)
+                    it.applyCustomAccent(view)
+                }
+                val surface = com.google.android.material.color.MaterialColors.getColor(view, com.google.android.material.R.attr.colorSurfaceContainerLow)
+                val shape = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadius = radius
+                    setColor(surface)
+                }
+                val mask = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadius = radius
+                    setColor(Color.WHITE)
+                }
+                val accent = com.google.android.material.color.MaterialColors.getColor(view, com.google.android.material.R.attr.colorPrimary)
+                view.background = RippleDrawable(ColorStateList.valueOf((accent and 0x00ffffff) or 0x1f000000), shape, mask)
+                val params = view.layoutParams as? RecyclerView.LayoutParams ?: return
+                params.leftMargin = (4f * density).toInt()
+                params.rightMargin = (4f * density).toInt()
+                params.topMargin = (3f * density).toInt()
+                params.bottomMargin = (3f * density).toInt()
+                view.layoutParams = params
+            }
+            override fun onChildViewDetachedFromWindow(view: View) = Unit
+        })
 
         val lp = recyclerView.layoutParams
         if (lp is FrameLayout.LayoutParams) {

@@ -49,7 +49,13 @@
 
         <rikka.material.preference.MaterialSwitchPreference
             android:key="use_system_color"
-            android:title="@string/settings_use_system_color" />
+            android:title="@string/settings_use_system_color"
+            android:summary="@string/settings_use_system_color_summary" />
+
+        <Preference
+            android:key="custom_theme_color"
+            android:title="@string/settings_custom_theme_color"
+            android:summary="@string/settings_custom_theme_color_summary" />
 
         <Preference
             android:key="custom_background"
