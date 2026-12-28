@@ -13,8 +13,8 @@ android {
     namespace 'moe.shizuku.manager'
     defaultConfig {
         applicationId "io.gitee.reshizuku"
-        versionCode 3
-        versionName '0.0.2ab'
+        versionCode 4
+        versionName '0.0.2b-NEWmd3'
         externalNativeBuild {
             cmake {
                 arguments '-DANDROID_STL=none'

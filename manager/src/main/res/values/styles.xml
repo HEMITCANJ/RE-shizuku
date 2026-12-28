@@ -4,9 +4,17 @@
     <style name="AppTheme" parent="Theme.Light" />
 
     <style name="MiuixButton" parent="Widget.Material3.Button">
-        <item name="android:minHeight">44dp</item>
-        <item name="cornerRadius">12dp</item>
+        <item name="android:minHeight">?attr/appButtonMinHeight</item>
+        <item name="cornerRadius">?attr/appButtonCornerRadius</item>
         <item name="iconPadding">10dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="MaterialDesign3Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">?attr/appButtonMinHeight</item>
+        <item name="cornerRadius">?attr/appButtonCornerRadius</item>
+        <item name="iconPadding">12dp</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
@@ -23,7 +31,24 @@
 
     <style name="Card.Light" />
 
+    <style name="Card_Material3_Light" parent="Card">
+        <item name="android:duplicateParentState">true</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingTop">20dp</item>
+        <item name="android:paddingBottom">20dp</item>
+    </style>
+
+    <style name="Card_Material3_Dark" parent="Card_Material3_Light" />
+
     <style name="CardButton" parent="MiuixButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="MaterialDesign3CardButton" parent="MaterialDesign3Button">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
     </style>

@@ -50,7 +50,8 @@ abstract class HomeActivity : AppBarActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         appliedThemeKey = moe.shizuku.manager.app.ThemeHelper.getTheme(this) +
-                moe.shizuku.manager.app.ThemeHelper.getColorThemeKey()
+                moe.shizuku.manager.app.ThemeHelper.getColorThemeKey() +
+                moe.shizuku.manager.app.ThemeHelper.getUiStyle()
 
         val binding = HomeActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -99,7 +100,8 @@ abstract class HomeActivity : AppBarActivity() {
     override fun onResume() {
         super.onResume()
         val currentThemeKey = moe.shizuku.manager.app.ThemeHelper.getTheme(this) +
-                moe.shizuku.manager.app.ThemeHelper.getColorThemeKey()
+                moe.shizuku.manager.app.ThemeHelper.getColorThemeKey() +
+                moe.shizuku.manager.app.ThemeHelper.getUiStyle()
         if (appliedThemeKey != null && appliedThemeKey != currentThemeKey) {
             appliedThemeKey = currentThemeKey
             recreate()

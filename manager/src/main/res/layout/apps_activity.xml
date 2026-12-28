@@ -16,7 +16,7 @@
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="12dp"
         app:cardBackgroundColor="?colorPrimaryContainer"
-        app:cardCornerRadius="24dp"
+        app:cardCornerRadius="?attr/appsHeroCornerRadius"
         app:cardElevation="0dp">
 
         <LinearLayout
@@ -55,10 +55,10 @@
         android:layout_marginBottom="8dp"
         app:boxBackgroundColor="?colorSurfaceContainerLow"
         app:boxBackgroundMode="filled"
-        app:boxCornerRadiusBottomEnd="20dp"
-        app:boxCornerRadiusBottomStart="20dp"
-        app:boxCornerRadiusTopEnd="20dp"
-        app:boxCornerRadiusTopStart="20dp"
+        app:boxCornerRadiusBottomEnd="?attr/appSearchCornerRadius"
+        app:boxCornerRadiusBottomStart="?attr/appSearchCornerRadius"
+        app:boxCornerRadiusTopEnd="?attr/appSearchCornerRadius"
+        app:boxCornerRadiusTopStart="?attr/appSearchCornerRadius"
         app:hintEnabled="false"
         app:startIconDrawable="@drawable/ic_search_24dp">
 
@@ -82,7 +82,7 @@
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="12dp"
         app:cardBackgroundColor="?colorSurfaceContainerLow"
-        app:cardCornerRadius="20dp"
+        app:cardCornerRadius="?attr/appSearchCornerRadius"
         app:cardElevation="0dp"
         app:strokeColor="?colorOutlineVariant"
         app:strokeWidth="1dp">

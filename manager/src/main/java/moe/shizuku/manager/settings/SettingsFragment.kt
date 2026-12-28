@@ -198,6 +198,9 @@ class SettingsFragment : PreferenceFragmentCompat() {
         } else {
             translationContributorsPreference.isVisible = false
         }
+
+        // Keep the style picker as the first large card in the appearance category.
+        findPreference<StyleSwitcherPreference>("ui_style_switcher")?.order = 0
     }
 
     private fun showThemeColorPicker() {
@@ -337,7 +340,11 @@ class SettingsFragment : PreferenceFragmentCompat() {
         recyclerView.fixEdgeEffect()
         recyclerView.addEdgeSpacing(bottom = 8f, unit = TypedValue.COMPLEX_UNIT_DIP)
         val density = recyclerView.resources.displayMetrics.density
-        val radius = 16f * density
+        val radiusValue = TypedValue()
+        val radius = if (recyclerView.context.theme.resolveAttribute(R.attr.homeCardCornerRadius, radiusValue, true)) {
+            if (radiusValue.resourceId != 0) recyclerView.resources.getDimension(radiusValue.resourceId)
+            else TypedValue.complexToDimension(radiusValue.data, recyclerView.resources.displayMetrics)
+        } else 16f * density
         recyclerView.setPadding(
             recyclerView.paddingLeft + (8f * density).toInt(), recyclerView.paddingTop,
             recyclerView.paddingRight + (8f * density).toInt(), recyclerView.paddingBottom
@@ -348,25 +355,32 @@ class SettingsFragment : PreferenceFragmentCompat() {
                     it.applyCustomFont(view)
                     it.applyCustomAccent(view)
                 }
-                val surface = com.google.android.material.color.MaterialColors.getColor(view, com.google.android.material.R.attr.colorSurfaceContainerLow)
-                val shape = GradientDrawable().apply {
-                    this.shape = GradientDrawable.RECTANGLE
-                    cornerRadius = radius
-                    setColor(surface)
+                val isStyleSwitcher = view.getTag(R.id.preference_style_switcher_marker) == true ||
+                    view is com.google.android.material.card.MaterialCardView ||
+                    view.findViewById<View>(R.id.style_switcher_card) != null
+                if (!isStyleSwitcher) {
+                    val surface = com.google.android.material.color.MaterialColors.getColor(view, com.google.android.material.R.attr.colorSurfaceContainerLow)
+                    val shape = GradientDrawable().apply {
+                        this.shape = GradientDrawable.RECTANGLE
+                        cornerRadius = radius
+                        setColor(surface)
+                    }
+                    val mask = GradientDrawable().apply {
+                        this.shape = GradientDrawable.RECTANGLE
+                        cornerRadius = radius
+                        setColor(Color.WHITE)
+                    }
+                    val accent = com.google.android.material.color.MaterialColors.getColor(view, com.google.android.material.R.attr.colorPrimary)
+                    view.background = RippleDrawable(ColorStateList.valueOf((accent and 0x00ffffff) or 0x1f000000), shape, mask)
                 }
-                val mask = GradientDrawable().apply {
-                    this.shape = GradientDrawable.RECTANGLE
-                    cornerRadius = radius
-                    setColor(Color.WHITE)
+                if (!isStyleSwitcher) {
+                    val params = view.layoutParams as? RecyclerView.LayoutParams ?: return
+                    params.leftMargin = (4f * density).toInt()
+                    params.rightMargin = (4f * density).toInt()
+                    params.topMargin = (3f * density).toInt()
+                    params.bottomMargin = (3f * density).toInt()
+                    view.layoutParams = params
                 }
-                val accent = com.google.android.material.color.MaterialColors.getColor(view, com.google.android.material.R.attr.colorPrimary)
-                view.background = RippleDrawable(ColorStateList.valueOf((accent and 0x00ffffff) or 0x1f000000), shape, mask)
-                val params = view.layoutParams as? RecyclerView.LayoutParams ?: return
-                params.leftMargin = (4f * density).toInt()
-                params.rightMargin = (4f * density).toInt()
-                params.topMargin = (3f * density).toInt()
-                params.bottomMargin = (3f * density).toInt()
-                view.layoutParams = params
             }
             override fun onChildViewDetachedFromWindow(view: View) = Unit
         })

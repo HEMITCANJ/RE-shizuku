@@ -16,4 +16,74 @@
 
     <style name="ThemeOverlay.DynamicColors.Dark" parent="ThemeOverlay.Material3.DynamicColors.Dark.Rikka"/>
 
+    <style name="ThemeOverlay_MaterialDesign3_Light" parent="ThemeOverlay">
+        <item name="android:colorBackground">@color/md3_surface_light</item>
+        <item name="android:statusBarColor">@color/md3_surface_light</item>
+        <item name="android:navigationBarColor">@color/md3_surface_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="appColorPrimary">@color/md3_primary_light</item>
+        <item name="homeStatusReadyBackground">@color/miuix_status_ready_light</item>
+        <item name="homeStatusReadyForeground">@color/miuix_status_ready_foreground_light</item>
+        <item name="homeStatusErrorBackground">@color/miuix_status_error_light</item>
+        <item name="homeStatusErrorForeground">@color/miuix_status_error_foreground_light</item>
+        <item name="colorPrimary">@color/md3_primary_light</item>
+        <item name="colorOnPrimary">@color/md3_on_primary_light</item>
+        <item name="colorPrimaryContainer">@color/md3_primary_container_light</item>
+        <item name="colorOnPrimaryContainer">@color/md3_on_primary_container_light</item>
+        <item name="colorSecondaryContainer">@color/md3_secondary_container_light</item>
+        <item name="colorOnSecondaryContainer">@color/md3_on_secondary_container_light</item>
+        <item name="colorSurface">@color/md3_surface_light</item>
+        <item name="colorSurfaceVariant">@color/md3_surface_variant_light</item>
+        <item name="colorSurfaceContainerLow">@color/md3_surface_container_low_light</item>
+        <item name="colorSurfaceContainer">@color/md3_surface_container_light</item>
+        <item name="colorOutlineVariant">@color/md3_outline_variant_light</item>
+        <item name="homeCardStyle">@style/Card_Material3_Light</item>
+        <item name="materialButtonStyle">@style/MaterialDesign3Button</item>
+        <item name="homeCardCornerRadius">12dp</item>
+        <item name="homeCardStrokeWidth">1dp</item>
+        <item name="styleOptionCornerRadius">12dp</item>
+        <item name="appsHeroCornerRadius">16dp</item>
+        <item name="appSearchCornerRadius">12dp</item>
+        <item name="appButtonCornerRadius">20dp</item>
+        <item name="appButtonMinHeight">48dp</item>
+        <item name="appButtonStyle">@style/MaterialDesign3Button</item>
+        <item name="appCardButtonStyle">@style/MaterialDesign3CardButton</item>
+    </style>
+
+    <style name="ThemeOverlay_MaterialDesign3_Dark" parent="ThemeOverlay">
+        <item name="android:colorBackground">@color/md3_surface_dark</item>
+        <item name="android:statusBarColor">@color/md3_surface_dark</item>
+        <item name="android:navigationBarColor">@color/md3_surface_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="appColorPrimary">@color/md3_primary_dark</item>
+        <item name="homeStatusReadyBackground">@color/miuix_status_ready_dark</item>
+        <item name="homeStatusReadyForeground">@color/miuix_status_ready_foreground_dark</item>
+        <item name="homeStatusErrorBackground">@color/miuix_status_error_dark</item>
+        <item name="homeStatusErrorForeground">@color/miuix_status_error_foreground_dark</item>
+        <item name="colorPrimary">@color/md3_primary_dark</item>
+        <item name="colorOnPrimary">@color/md3_on_primary_dark</item>
+        <item name="colorPrimaryContainer">@color/md3_primary_container_dark</item>
+        <item name="colorOnPrimaryContainer">@color/md3_on_primary_container_dark</item>
+        <item name="colorSecondaryContainer">@color/md3_secondary_container_dark</item>
+        <item name="colorOnSecondaryContainer">@color/md3_on_secondary_container_dark</item>
+        <item name="colorSurface">@color/md3_surface_dark</item>
+        <item name="colorSurfaceVariant">@color/md3_surface_variant_dark</item>
+        <item name="colorSurfaceContainerLow">@color/md3_surface_container_low_dark</item>
+        <item name="colorSurfaceContainer">@color/md3_surface_container_dark</item>
+        <item name="colorOutlineVariant">@color/md3_outline_variant_dark</item>
+        <item name="homeCardStyle">@style/Card_Material3_Dark</item>
+        <item name="materialButtonStyle">@style/MaterialDesign3Button</item>
+        <item name="homeCardCornerRadius">16dp</item>
+        <item name="homeCardStrokeWidth">1dp</item>
+        <item name="styleOptionCornerRadius">16dp</item>
+        <item name="appsHeroCornerRadius">20dp</item>
+        <item name="appSearchCornerRadius">16dp</item>
+        <item name="appButtonCornerRadius">20dp</item>
+        <item name="appButtonMinHeight">48dp</item>
+        <item name="appButtonStyle">@style/MaterialDesign3Button</item>
+        <item name="appCardButtonStyle">@style/MaterialDesign3CardButton</item>
+    </style>
+
 </resources>

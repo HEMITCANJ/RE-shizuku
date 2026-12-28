@@ -162,6 +162,12 @@
     <string name="settings_color_saturation">饱和度</string>
     <string name="settings_color_brightness">亮度</string>
     <string name="settings_color_reset">恢复默认</string>
+    <string name="settings_style_switcher">风格切换</string>
+    <string name="settings_style_miuix">Minux</string>
+    <string name="settings_style_miuix_summary">圆角 Minux 风格</string>
+    <string name="settings_style_material3">Material Design 3</string>
+    <string name="settings_style_material3_summary">Google 的几何现实设计风格</string>
+    <string name="settings_style_selected">已选风格</string>
     <string name="settings_custom_background">自定义背景</string>
     <string name="settings_custom_background_summary">导入 PNG 或动态 GIF 作为主页背景</string>
     <string name="settings_card_opacity">卡片不透明度</string>

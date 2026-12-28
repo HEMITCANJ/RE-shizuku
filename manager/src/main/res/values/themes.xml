@@ -26,6 +26,15 @@
         <item name="colorOutlineVariant">@color/miuix_outline_variant_light</item>
         <item name="homeCardStyle">@style/Card.Light</item>
         <item name="materialButtonStyle">@style/MiuixButton</item>
+        <item name="homeCardCornerRadius">18dp</item>
+        <item name="homeCardStrokeWidth">1dp</item>
+        <item name="styleOptionCornerRadius">16dp</item>
+        <item name="appsHeroCornerRadius">24dp</item>
+        <item name="appSearchCornerRadius">20dp</item>
+        <item name="appButtonCornerRadius">12dp</item>
+        <item name="appButtonMinHeight">44dp</item>
+        <item name="appButtonStyle">@style/MiuixButton</item>
+        <item name="appCardButtonStyle">@style/CardButton</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
@@ -59,6 +68,15 @@
         <item name="colorOutlineVariant">@color/miuix_outline_variant_dark</item>
         <item name="homeCardStyle">@style/Card</item>
         <item name="materialButtonStyle">@style/MiuixButton</item>
+        <item name="homeCardCornerRadius">18dp</item>
+        <item name="homeCardStrokeWidth">1dp</item>
+        <item name="styleOptionCornerRadius">16dp</item>
+        <item name="appsHeroCornerRadius">24dp</item>
+        <item name="appSearchCornerRadius">20dp</item>
+        <item name="appButtonCornerRadius">12dp</item>
+        <item name="appButtonMinHeight">44dp</item>
+        <item name="appButtonStyle">@style/MiuixButton</item>
+        <item name="appCardButtonStyle">@style/CardButton</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
