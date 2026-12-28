@@ -17,7 +17,7 @@
         android:layout_marginBottom="12dp"
         app:cardBackgroundColor="?colorPrimaryContainer"
         app:cardCornerRadius="?attr/appsHeroCornerRadius"
-        app:cardElevation="0dp">
+        app:cardElevation="?attr/summaryCardElevation">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -83,7 +83,7 @@
         android:layout_marginBottom="12dp"
         app:cardBackgroundColor="?colorSurfaceContainerLow"
         app:cardCornerRadius="?attr/appSearchCornerRadius"
-        app:cardElevation="0dp"
+        app:cardElevation="?attr/surfaceCardElevation"
         app:strokeColor="?colorOutlineVariant"
         app:strokeWidth="1dp">
 

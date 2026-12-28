@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared defaults also cover windows inflated before the style overlay. -->
+    <style name="ThemeTokens_Minux_Light">
+        <item name="surfaceCardElevation">0dp</item>
+        <item name="summaryCardElevation">0dp</item>
+        <item name="topBarElevation">0dp</item>
+        <item name="settingsRowRadius">16dp</item>
+        <item name="colorPreviewRadius">12dp</item>
+        <item name="swatchOutline">#55808080</item>
+        <item name="onColorPreview">@android:color/white</item>
+        <item name="rippleMaskColor">@android:color/white</item>
+        <item name="settingsRippleOpacity">31</item>
+        <item name="designSwitcherPadding">16dp</item>
+        <item name="designOptionGap">8dp</item>
+        <item name="designOptionMinHeight">64dp</item>
+        <item name="designOptionPadding">12dp</item>
+        <item name="colorPickerHorizontalPadding">24dp</item>
+        <item name="colorPreviewHeight">48dp</item>
+        <item name="colorSwatchSize">32dp</item>
+        <item name="colorSwatchSpacing">8dp</item>
+    </style>
+
+    <style name="ThemeTokens_Minux_Dark" parent="ThemeTokens_Minux_Light" />
+
+    <style name="ThemeTokens_Material3_Light" parent="ThemeOverlay" />
+    <style name="ThemeTokens_Material3_Dark" parent="ThemeOverlay" />
+
+    <array name="theme_color_presets">
+        <item>#536DCE</item><item>#2196F3</item><item>#009688</item><item>#4CAF50</item>
+        <item>#FF9800</item><item>#F44336</item><item>#E91E63</item><item>#9C27B0</item>
+    </array>
+</resources>

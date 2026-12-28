@@ -35,6 +35,23 @@
         <item name="appButtonMinHeight">44dp</item>
         <item name="appButtonStyle">@style/MiuixButton</item>
         <item name="appCardButtonStyle">@style/CardButton</item>
+        <item name="surfaceCardElevation">0dp</item>
+        <item name="summaryCardElevation">0dp</item>
+        <item name="topBarElevation">0dp</item>
+        <item name="settingsRowRadius">16dp</item>
+        <item name="colorPreviewRadius">12dp</item>
+        <item name="swatchOutline">#55808080</item>
+        <item name="onColorPreview">@android:color/white</item>
+        <item name="rippleMaskColor">@android:color/white</item>
+        <item name="settingsRippleOpacity">31</item>
+        <item name="designSwitcherPadding">16dp</item>
+        <item name="designOptionGap">8dp</item>
+        <item name="designOptionMinHeight">64dp</item>
+        <item name="designOptionPadding">12dp</item>
+        <item name="colorPickerHorizontalPadding">24dp</item>
+        <item name="colorPreviewHeight">48dp</item>
+        <item name="colorSwatchSize">32dp</item>
+        <item name="colorSwatchSpacing">8dp</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
@@ -77,6 +94,23 @@
         <item name="appButtonMinHeight">44dp</item>
         <item name="appButtonStyle">@style/MiuixButton</item>
         <item name="appCardButtonStyle">@style/CardButton</item>
+        <item name="surfaceCardElevation">0dp</item>
+        <item name="summaryCardElevation">0dp</item>
+        <item name="topBarElevation">0dp</item>
+        <item name="settingsRowRadius">16dp</item>
+        <item name="colorPreviewRadius">12dp</item>
+        <item name="swatchOutline">#55808080</item>
+        <item name="onColorPreview">@android:color/white</item>
+        <item name="rippleMaskColor">@android:color/white</item>
+        <item name="settingsRippleOpacity">31</item>
+        <item name="designSwitcherPadding">16dp</item>
+        <item name="designOptionGap">8dp</item>
+        <item name="designOptionMinHeight">64dp</item>
+        <item name="designOptionPadding">12dp</item>
+        <item name="colorPickerHorizontalPadding">24dp</item>
+        <item name="colorPreviewHeight">48dp</item>
+        <item name="colorSwatchSize">32dp</item>
+        <item name="colorSwatchSpacing">8dp</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>

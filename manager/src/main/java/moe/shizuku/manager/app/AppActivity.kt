@@ -20,17 +20,13 @@ import rikka.material.app.MaterialActivity
 abstract class AppActivity : MaterialActivity() {
 
     override fun computeUserThemeKey(): String {
-        return ThemeHelper.getTheme(this) + ThemeHelper.getColorThemeKey() + ThemeHelper.getUiStyle()
+        return "${ThemeHelper.getTheme(this)}:${ThemeHelper.getColorThemeKey()}:${StyleRegistry.selected().id}"
     }
 
     override fun onApplyUserThemeResource(theme: Theme, isDecorView: Boolean) {
-        if (ThemeHelper.isMaterial3Style()) {
-            theme.applyStyle(
-                if (resources.configuration.isNight()) R.style.ThemeOverlay_MaterialDesign3_Dark
-                else R.style.ThemeOverlay_MaterialDesign3_Light,
-                true
-            )
-        }
+        theme.applyStyle(ThemeHelper.getThemeStyleRes(this), true)
+
+        StyleRegistry.selected().applyTo(this, theme)
 
         if (ThemeHelper.isUsingSystemColor()) {
             if (resources.configuration.isNight())
@@ -39,7 +35,6 @@ abstract class AppActivity : MaterialActivity() {
                 theme.applyStyle(R.style.ThemeOverlay_DynamicColors_Light, true)
         }
 
-        theme.applyStyle(ThemeHelper.getThemeStyleRes(this), true)
     }
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {

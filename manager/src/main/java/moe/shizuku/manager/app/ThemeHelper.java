@@ -19,18 +19,6 @@ public class ThemeHelper {
     public static final String KEY_BLACK_NIGHT_THEME = "black_night_theme";
     public static final String KEY_USE_SYSTEM_COLOR = "use_system_color";
     public static final String KEY_CUSTOM_THEME_COLOR = "custom_theme_color";
-    public static final String KEY_UI_STYLE = "ui_style";
-    public static final String UI_STYLE_MIUIX = "MIUIX";
-    public static final String UI_STYLE_MATERIAL3 = "MATERIAL3";
-
-    public static String getUiStyle() {
-        return ShizukuSettings.getPreferences().getString(KEY_UI_STYLE, UI_STYLE_MIUIX);
-    }
-
-    public static boolean isMaterial3Style() {
-        return UI_STYLE_MATERIAL3.equals(getUiStyle());
-    }
-
     public static boolean isBlackNightTheme(Context context) {
         return ShizukuSettings.getPreferences().getBoolean(KEY_BLACK_NIGHT_THEME, EnvironmentUtils.isWatch(context));
     }

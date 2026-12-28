@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:background="?colorSurface"
-        android:elevation="0dp"
+        android:elevation="?attr/topBarElevation"
         android:minHeight="56dp"
         android:paddingStart="8dp"
         android:paddingEnd="8dp"

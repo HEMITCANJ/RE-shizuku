@@ -16,7 +16,7 @@
 
     <style name="ThemeOverlay.DynamicColors.Dark" parent="ThemeOverlay.Material3.DynamicColors.Dark.Rikka"/>
 
-    <style name="ThemeOverlay_MaterialDesign3_Light" parent="ThemeOverlay">
+    <style name="ThemeOverlay_MaterialDesign3_Light" parent="ThemeTokens_Material3_Light">
         <item name="android:colorBackground">@color/md3_surface_light</item>
         <item name="android:statusBarColor">@color/md3_surface_light</item>
         <item name="android:navigationBarColor">@color/md3_surface_light</item>
@@ -49,9 +49,26 @@
         <item name="appButtonMinHeight">48dp</item>
         <item name="appButtonStyle">@style/MaterialDesign3Button</item>
         <item name="appCardButtonStyle">@style/MaterialDesign3CardButton</item>
+        <item name="surfaceCardElevation">1dp</item>
+        <item name="summaryCardElevation">2dp</item>
+        <item name="topBarElevation">1dp</item>
+        <item name="settingsRowRadius">12dp</item>
+        <item name="colorPreviewRadius">16dp</item>
+        <item name="swatchOutline">#5F79747E</item>
+        <item name="onColorPreview">@color/md3_on_primary_light</item>
+        <item name="rippleMaskColor">@android:color/white</item>
+        <item name="settingsRippleOpacity">26</item>
+        <item name="designSwitcherPadding">20dp</item>
+        <item name="designOptionGap">8dp</item>
+        <item name="designOptionMinHeight">72dp</item>
+        <item name="designOptionPadding">16dp</item>
+        <item name="colorPickerHorizontalPadding">24dp</item>
+        <item name="colorPreviewHeight">56dp</item>
+        <item name="colorSwatchSize">36dp</item>
+        <item name="colorSwatchSpacing">8dp</item>
     </style>
 
-    <style name="ThemeOverlay_MaterialDesign3_Dark" parent="ThemeOverlay">
+    <style name="ThemeOverlay_MaterialDesign3_Dark" parent="ThemeTokens_Material3_Dark">
         <item name="android:colorBackground">@color/md3_surface_dark</item>
         <item name="android:statusBarColor">@color/md3_surface_dark</item>
         <item name="android:navigationBarColor">@color/md3_surface_dark</item>
@@ -84,6 +101,23 @@
         <item name="appButtonMinHeight">48dp</item>
         <item name="appButtonStyle">@style/MaterialDesign3Button</item>
         <item name="appCardButtonStyle">@style/MaterialDesign3CardButton</item>
+        <item name="surfaceCardElevation">2dp</item>
+        <item name="summaryCardElevation">3dp</item>
+        <item name="topBarElevation">1dp</item>
+        <item name="settingsRowRadius">16dp</item>
+        <item name="colorPreviewRadius">16dp</item>
+        <item name="swatchOutline">#5FCCC4D0</item>
+        <item name="onColorPreview">@color/md3_on_primary_dark</item>
+        <item name="rippleMaskColor">@android:color/white</item>
+        <item name="settingsRippleOpacity">26</item>
+        <item name="designSwitcherPadding">20dp</item>
+        <item name="designOptionGap">8dp</item>
+        <item name="designOptionMinHeight">72dp</item>
+        <item name="designOptionPadding">16dp</item>
+        <item name="colorPickerHorizontalPadding">24dp</item>
+        <item name="colorPreviewHeight">56dp</item>
+        <item name="colorSwatchSize">36dp</item>
+        <item name="colorSwatchSpacing">8dp</item>
     </style>
 
 </resources>

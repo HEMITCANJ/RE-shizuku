@@ -28,6 +28,8 @@ import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.KEEP_START_ON_BOOT
 import moe.shizuku.manager.app.ThemeHelper
+import moe.shizuku.manager.app.ThemeTokens
+import androidx.core.graphics.ColorUtils
 import moe.shizuku.manager.app.ThemeHelper.KEY_BLACK_NIGHT_THEME
 import moe.shizuku.manager.app.ThemeHelper.KEY_USE_SYSTEM_COLOR
 import moe.shizuku.manager.app.ThemeHelper.KEY_CUSTOM_THEME_COLOR
@@ -208,10 +210,9 @@ class SettingsFragment : PreferenceFragmentCompat() {
         val density = resources.displayMetrics.density
         fun dp(value: Int) = (value * density + 0.5f).toInt()
 
-        val presets = intArrayOf(
-            Color.rgb(83, 109, 206), Color.rgb(33, 150, 243), Color.rgb(0, 150, 136), Color.rgb(76, 175, 80),
-            Color.rgb(255, 152, 0), Color.rgb(244, 67, 54), Color.rgb(233, 30, 99), Color.rgb(156, 39, 176)
-        )
+        val presets = resources.getStringArray(R.array.theme_color_presets).mapNotNull {
+            it.toColorIntOrNull()
+        }.toIntArray()
         val initial = if (ThemeHelper.hasCustomThemeColor()) ThemeHelper.getCustomThemeColor()
             else com.google.android.material.color.MaterialColors.getColor(
                 requireActivity().window.decorView, com.google.android.material.R.attr.colorPrimary
@@ -224,7 +225,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
         val preview = TextView(context).apply {
             gravity = android.view.Gravity.CENTER
             textSize = 16f
-            setTextColor(Color.WHITE)
+            setTextColor(ThemeTokens.color(context, R.attr.onColorPreview))
             setPadding(dp(12), 0, dp(12), 0)
             layoutParams = LinearLayout.LayoutParams(-1, dp(48)).apply { bottomMargin = dp(12) }
         }
@@ -249,7 +250,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
             preview.text = String.format("#%06X", 0xFFFFFF and color)
             preview.background = GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
-                cornerRadius = dp(12).toFloat()
+                cornerRadius = ThemeTokens.dimension(context, R.attr.colorPreviewRadius)
                 setColor(color)
             }
         }
@@ -260,7 +261,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
             }
             updatePreview()
         }
-        val swatchRows = listOf(0..3, 4..7)
+        val swatchRows = presets.indices.chunked(4)
         swatchRows.forEach { range ->
             val row = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -273,7 +274,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
                     background = GradientDrawable().apply {
                         shape = GradientDrawable.OVAL
                         setColor(presets[index])
-                        setStroke(dp(1), 0x55808080)
+                        setStroke(dp(1), ThemeTokens.color(context, R.attr.swatchOutline))
                     }
                     setOnClickListener { setColor(presets[index]) }
                 }
@@ -340,11 +341,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
         recyclerView.fixEdgeEffect()
         recyclerView.addEdgeSpacing(bottom = 8f, unit = TypedValue.COMPLEX_UNIT_DIP)
         val density = recyclerView.resources.displayMetrics.density
-        val radiusValue = TypedValue()
-        val radius = if (recyclerView.context.theme.resolveAttribute(R.attr.homeCardCornerRadius, radiusValue, true)) {
-            if (radiusValue.resourceId != 0) recyclerView.resources.getDimension(radiusValue.resourceId)
-            else TypedValue.complexToDimension(radiusValue.data, recyclerView.resources.displayMetrics)
-        } else 16f * density
+        val radius = ThemeTokens.dimension(recyclerView.context, R.attr.settingsRowRadius)
         recyclerView.setPadding(
             recyclerView.paddingLeft + (8f * density).toInt(), recyclerView.paddingTop,
             recyclerView.paddingRight + (8f * density).toInt(), recyclerView.paddingBottom
@@ -355,11 +352,8 @@ class SettingsFragment : PreferenceFragmentCompat() {
                     it.applyCustomFont(view)
                     it.applyCustomAccent(view)
                 }
-                val isStyleSwitcher = view.getTag(R.id.preference_style_switcher_marker) == true ||
-                    view is com.google.android.material.card.MaterialCardView ||
-                    view.findViewById<View>(R.id.style_switcher_card) != null
-                if (!isStyleSwitcher) {
-                    val surface = com.google.android.material.color.MaterialColors.getColor(view, com.google.android.material.R.attr.colorSurfaceContainerLow)
+                if (view.getTag(R.id.preference_style_switcher_marker) != true) {
+                    val surface = ThemeTokens.color(view.context, com.google.android.material.R.attr.colorSurfaceContainerLow)
                     val shape = GradientDrawable().apply {
                         this.shape = GradientDrawable.RECTANGLE
                         cornerRadius = radius
@@ -368,12 +362,11 @@ class SettingsFragment : PreferenceFragmentCompat() {
                     val mask = GradientDrawable().apply {
                         this.shape = GradientDrawable.RECTANGLE
                         cornerRadius = radius
-                        setColor(Color.WHITE)
+                        setColor(ThemeTokens.color(view.context, R.attr.rippleMaskColor))
                     }
-                    val accent = com.google.android.material.color.MaterialColors.getColor(view, com.google.android.material.R.attr.colorPrimary)
-                    view.background = RippleDrawable(ColorStateList.valueOf((accent and 0x00ffffff) or 0x1f000000), shape, mask)
-                }
-                if (!isStyleSwitcher) {
+                    val accent = ThemeTokens.color(view.context, com.google.android.material.R.attr.colorPrimary)
+                    val opacity = ThemeTokens.integer(view.context, R.attr.settingsRippleOpacity)
+                    view.background = RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, opacity)), shape, mask)
                     val params = view.layoutParams as? RecyclerView.LayoutParams ?: return
                     params.leftMargin = (4f * density).toInt()
                     params.rightMargin = (4f * density).toInt()
@@ -452,4 +445,8 @@ class SettingsFragment : PreferenceFragmentCompat() {
             }
         }
     }
+
+    private fun String.toColorIntOrNull(): Int? = runCatching {
+        android.graphics.Color.parseColor(this)
+    }.getOrNull()
 }

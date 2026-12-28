@@ -4,6 +4,23 @@
     <attr name="appColorPrimary" format="reference" />
     <attr name="homeCardCornerRadius" format="dimension" />
     <attr name="homeCardStrokeWidth" format="dimension" />
+    <attr name="surfaceCardElevation" format="dimension" />
+    <attr name="summaryCardElevation" format="dimension" />
+    <attr name="topBarElevation" format="dimension" />
+    <attr name="settingsRowRadius" format="dimension" />
+    <attr name="colorPreviewRadius" format="dimension" />
+    <attr name="swatchOutline" format="color" />
+    <attr name="onColorPreview" format="color" />
+    <attr name="rippleMaskColor" format="color" />
+    <attr name="settingsRippleOpacity" format="integer" />
+    <attr name="designSwitcherPadding" format="dimension" />
+    <attr name="designOptionGap" format="dimension" />
+    <attr name="designOptionMinHeight" format="dimension" />
+    <attr name="designOptionPadding" format="dimension" />
+    <attr name="colorPickerHorizontalPadding" format="dimension" />
+    <attr name="colorPreviewHeight" format="dimension" />
+    <attr name="colorSwatchSize" format="dimension" />
+    <attr name="colorSwatchSpacing" format="dimension" />
     <attr name="styleOptionCornerRadius" format="dimension" />
     <attr name="appsHeroCornerRadius" format="dimension" />
     <attr name="appSearchCornerRadius" format="dimension" />
