@@ -58,4 +58,36 @@
     <color name="md3_surface_container_low_dark">#1D1B20</color>
     <color name="md3_surface_container_dark">#211F26</color>
     <color name="md3_outline_variant_dark">#49454F</color>
+
+    <!-- Material 3 foreground pairs, surface tones and pressed state layer. -->
+    <color name="md3_secondary_light">#625B71</color>
+    <color name="md3_on_secondary_light">#FFFFFF</color>
+    <color name="md3_error_light">#B3261E</color>
+    <color name="md3_on_error_light">#FFFFFF</color>
+    <color name="md3_error_container_light">#F9DEDC</color>
+    <color name="md3_on_error_container_light">#410E0B</color>
+    <color name="md3_on_surface_light">#1D1B20</color>
+    <color name="md3_on_surface_variant_light">#49454F</color>
+    <color name="md3_outline_light">#79747E</color>
+    <color name="md3_surface_dim_light">#DED8E1</color>
+    <color name="md3_surface_bright_light">#FFFBFE</color>
+    <color name="md3_surface_container_lowest_light">#FFFFFF</color>
+    <color name="md3_surface_container_high_light">#ECE6F0</color>
+    <color name="md3_surface_container_highest_light">#E6E0E9</color>
+    <color name="md3_control_highlight_light">#1F1D1B20</color>
+    <color name="md3_secondary_dark">#CCC2DC</color>
+    <color name="md3_on_secondary_dark">#332D41</color>
+    <color name="md3_error_dark">#F2B8B5</color>
+    <color name="md3_on_error_dark">#601410</color>
+    <color name="md3_error_container_dark">#8C1D18</color>
+    <color name="md3_on_error_container_dark">#F9DEDC</color>
+    <color name="md3_on_surface_dark">#E6E1E5</color>
+    <color name="md3_on_surface_variant_dark">#CAC4D0</color>
+    <color name="md3_outline_dark">#9A96A0</color>
+    <color name="md3_surface_dim_dark">#141218</color>
+    <color name="md3_surface_bright_dark">#3B383E</color>
+    <color name="md3_surface_container_lowest_dark">#0F0D13</color>
+    <color name="md3_surface_container_high_dark">#2B2930</color>
+    <color name="md3_surface_container_highest_dark">#36343B</color>
+    <color name="md3_control_highlight_dark">#1FE6E1E5</color>
 </resources>

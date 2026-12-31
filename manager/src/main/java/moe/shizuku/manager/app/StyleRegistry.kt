@@ -17,7 +17,9 @@ internal object StyleRegistry {
             ThemeTokens(R.style.ThemeOverlay_MaterialDesign3_Light, R.style.ThemeOverlay_MaterialDesign3_Dark)
         )
     )
-    private val byId = styles.associateBy(DesignStyle::id)
+    private val byId = styles.associateBy(DesignStyle::id).also { index ->
+        check(index.size == styles.size) { "Duplicate design style IDs" }
+    }
 
     fun resolve(id: String?): DesignStyle = byId[id] ?: default
 

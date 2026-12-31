@@ -60,7 +60,8 @@ abstract class AppActivity : MaterialActivity() {
         when (view) {
             is com.google.android.material.materialswitch.MaterialSwitch -> {
                 val onSurface = com.google.android.material.color.MaterialColors.getColor(
-                    view, com.google.android.material.R.attr.colorOnSurfaceVariant, Color.GRAY
+                    view, com.google.android.material.R.attr.colorOnSurfaceVariant,
+                    ThemeTokens.color(this, R.attr.accentNeutralFallback)
                 )
                 view.thumbTintList = ColorStateList(
                     arrayOf(
@@ -69,7 +70,7 @@ abstract class AppActivity : MaterialActivity() {
                         intArrayOf()
                     ),
                     intArrayOf(
-                        withAlpha(onSurface, 0x61),
+                        withAlpha(onSurface, ThemeTokens.integer(this, R.attr.accentDisabledContentAlpha)),
                         ThemeHelper.getCustomThemeColor(),
                         onSurface
                     )
@@ -81,25 +82,24 @@ abstract class AppActivity : MaterialActivity() {
                         intArrayOf()
                     ),
                     intArrayOf(
-                        withAlpha(onSurface, 0x1f),
-                        withAlpha(ThemeHelper.getCustomThemeColor(), 0x8a),
-                        withAlpha(onSurface, 0x52)
+                        withAlpha(onSurface, ThemeTokens.integer(this, R.attr.accentDisabledContainerAlpha)),
+                        withAlpha(ThemeHelper.getCustomThemeColor(), ThemeTokens.integer(this, R.attr.accentSelectedTrackAlpha)),
+                        withAlpha(onSurface, ThemeTokens.integer(this, R.attr.accentUnselectedTrackAlpha))
                     )
                 )
             }
             is com.google.android.material.button.MaterialButton -> {
                 val color = ThemeHelper.getCustomThemeColor()
-                val luminance = (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255.0
-                val contentColor = if (luminance > 0.58) Color.BLACK else Color.WHITE
+                val contentColor = ThemeTokens.foregroundOnCustomAccent(view.context, color)
                 val disabled = intArrayOf(-android.R.attr.state_enabled)
                 val normal = intArrayOf()
                 view.backgroundTintList = ColorStateList(
                     arrayOf(disabled, normal),
-                    intArrayOf(withAlpha(color, 0x1f), color)
+                    intArrayOf(withAlpha(color, ThemeTokens.integer(this, R.attr.accentDisabledContainerAlpha)), color)
                 )
                 val contentTint = ColorStateList(
                     arrayOf(disabled, normal),
-                    intArrayOf(withAlpha(contentColor, 0x61), contentColor)
+                    intArrayOf(withAlpha(contentColor, ThemeTokens.integer(this, R.attr.accentDisabledContentAlpha)), contentColor)
                 )
                 view.iconTint = contentTint
                 view.setTextColor(contentTint)

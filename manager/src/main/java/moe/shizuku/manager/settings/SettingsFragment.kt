@@ -209,6 +209,11 @@ class SettingsFragment : PreferenceFragmentCompat() {
         val context = requireContext()
         val density = resources.displayMetrics.density
         fun dp(value: Int) = (value * density + 0.5f).toInt()
+        fun pixels(role: Int) = (ThemeTokens.dimension(context, role) + 0.5f).toInt()
+        val horizontalPadding = pixels(R.attr.colorPickerHorizontalPadding)
+        val previewHeight = pixels(R.attr.colorPreviewHeight)
+        val swatchSize = pixels(R.attr.colorSwatchSize)
+        val swatchSpacing = pixels(R.attr.colorSwatchSpacing)
 
         val presets = resources.getStringArray(R.array.theme_color_presets).mapNotNull {
             it.toColorIntOrNull()
@@ -220,14 +225,14 @@ class SettingsFragment : PreferenceFragmentCompat() {
         val hsv = FloatArray(3).also { Color.colorToHSV(initial, it) }
         val root = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(24), dp(8), dp(24), dp(8))
+            setPadding(horizontalPadding, dp(8), horizontalPadding, dp(8))
         }
         val preview = TextView(context).apply {
             gravity = android.view.Gravity.CENTER
             textSize = 16f
             setTextColor(ThemeTokens.color(context, R.attr.onColorPreview))
             setPadding(dp(12), 0, dp(12), 0)
-            layoutParams = LinearLayout.LayoutParams(-1, dp(48)).apply { bottomMargin = dp(12) }
+            layoutParams = LinearLayout.LayoutParams(-1, previewHeight).apply { bottomMargin = dp(12) }
         }
         root.addView(preview)
         val sliderRows = ArrayList<Pair<TextView, SeekBar>>()
@@ -278,8 +283,8 @@ class SettingsFragment : PreferenceFragmentCompat() {
                     }
                     setOnClickListener { setColor(presets[index]) }
                 }
-                row.addView(swatch, LinearLayout.LayoutParams(dp(32), dp(32)).apply {
-                    marginStart = dp(8); marginEnd = dp(8)
+                row.addView(swatch, LinearLayout.LayoutParams(swatchSize, swatchSize).apply {
+                    marginStart = swatchSpacing; marginEnd = swatchSpacing
                 })
             }
             root.addView(row)

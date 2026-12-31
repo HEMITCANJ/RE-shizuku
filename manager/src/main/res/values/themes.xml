@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Base themes must resolve all project roles even before overlays run.
+         Material/AppCompat declare standard roles; local items override their values.
+         Unspecified roles (colorOnSurface, colorOnSurfaceVariant, colorControlHighlight,
+         typography, motion and widget state lists) follow the active parent theme. -->
 
     <style name="Base.AppTheme.Light" parent="Theme.Material3.Light.Shizuku">
+        <item name="accentForegroundOnLight">@android:color/black</item>
+        <item name="accentForegroundOnDark">@android:color/white</item>
+        <item name="accentNeutralFallback">@color/accent_neutral_fallback</item>
+        <item name="accentForegroundThreshold">@integer/accent_foreground_threshold</item>
+        <item name="accentDisabledContentAlpha">@integer/accent_disabled_content_alpha</item>
+        <item name="accentDisabledContainerAlpha">@integer/accent_disabled_container_alpha</item>
+        <item name="accentSelectedTrackAlpha">@integer/accent_selected_track_alpha</item>
+        <item name="accentUnselectedTrackAlpha">@integer/accent_unselected_track_alpha</item>
         <item name="android:colorBackground">@color/miuix_surface_light</item>
         <item name="android:statusBarColor">@color/miuix_surface_light</item>
         <item name="android:navigationBarColor">@color/miuix_surface_light</item>
@@ -26,32 +38,32 @@
         <item name="colorOutlineVariant">@color/miuix_outline_variant_light</item>
         <item name="homeCardStyle">@style/Card.Light</item>
         <item name="materialButtonStyle">@style/MiuixButton</item>
-        <item name="homeCardCornerRadius">18dp</item>
-        <item name="homeCardStrokeWidth">1dp</item>
-        <item name="styleOptionCornerRadius">16dp</item>
-        <item name="appsHeroCornerRadius">24dp</item>
-        <item name="appSearchCornerRadius">20dp</item>
-        <item name="appButtonCornerRadius">12dp</item>
-        <item name="appButtonMinHeight">44dp</item>
+        <item name="homeCardCornerRadius">@dimen/minux_home_card_corner_radius</item>
+        <item name="homeCardStrokeWidth">@dimen/minux_home_card_stroke_width</item>
+        <item name="styleOptionCornerRadius">@dimen/minux_style_option_corner_radius</item>
+        <item name="appsHeroCornerRadius">@dimen/minux_apps_hero_corner_radius</item>
+        <item name="appSearchCornerRadius">@dimen/minux_app_search_corner_radius</item>
+        <item name="appButtonCornerRadius">@dimen/minux_app_button_corner_radius</item>
+        <item name="appButtonMinHeight">@dimen/minux_app_button_min_height</item>
         <item name="appButtonStyle">@style/MiuixButton</item>
         <item name="appCardButtonStyle">@style/CardButton</item>
-        <item name="surfaceCardElevation">0dp</item>
-        <item name="summaryCardElevation">0dp</item>
-        <item name="topBarElevation">0dp</item>
-        <item name="settingsRowRadius">16dp</item>
-        <item name="colorPreviewRadius">12dp</item>
-        <item name="swatchOutline">#55808080</item>
+        <item name="surfaceCardElevation">@dimen/minux_surface_card_elevation</item>
+        <item name="summaryCardElevation">@dimen/minux_summary_card_elevation</item>
+        <item name="topBarElevation">@dimen/minux_top_bar_elevation</item>
+        <item name="settingsRowRadius">@dimen/minux_settings_row_radius</item>
+        <item name="colorPreviewRadius">@dimen/minux_color_preview_radius</item>
+        <item name="swatchOutline">@color/minux_swatch_outline</item>
         <item name="onColorPreview">@android:color/white</item>
         <item name="rippleMaskColor">@android:color/white</item>
-        <item name="settingsRippleOpacity">31</item>
-        <item name="designSwitcherPadding">16dp</item>
-        <item name="designOptionGap">8dp</item>
-        <item name="designOptionMinHeight">64dp</item>
-        <item name="designOptionPadding">12dp</item>
-        <item name="colorPickerHorizontalPadding">24dp</item>
-        <item name="colorPreviewHeight">48dp</item>
-        <item name="colorSwatchSize">32dp</item>
-        <item name="colorSwatchSpacing">8dp</item>
+        <item name="settingsRippleOpacity">@integer/minux_settings_ripple_opacity</item>
+        <item name="designSwitcherPadding">@dimen/minux_design_switcher_padding</item>
+        <item name="designOptionGap">@dimen/minux_design_option_gap</item>
+        <item name="designOptionMinHeight">@dimen/minux_design_option_min_height</item>
+        <item name="designOptionPadding">@dimen/minux_design_option_padding</item>
+        <item name="colorPickerHorizontalPadding">@dimen/minux_color_picker_horizontal_padding</item>
+        <item name="colorPreviewHeight">@dimen/minux_color_preview_height</item>
+        <item name="colorSwatchSize">@dimen/minux_color_swatch_size</item>
+        <item name="colorSwatchSpacing">@dimen/minux_color_swatch_spacing</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
@@ -62,6 +74,14 @@
     <style name="Theme.Light" parent="Base.AppTheme.Light" />
 
     <style name="Base.AppTheme" parent="Theme.Material3.Dark.Shizuku">
+        <item name="accentForegroundOnLight">@android:color/black</item>
+        <item name="accentForegroundOnDark">@android:color/white</item>
+        <item name="accentNeutralFallback">@color/accent_neutral_fallback</item>
+        <item name="accentForegroundThreshold">@integer/accent_foreground_threshold</item>
+        <item name="accentDisabledContentAlpha">@integer/accent_disabled_content_alpha</item>
+        <item name="accentDisabledContainerAlpha">@integer/accent_disabled_container_alpha</item>
+        <item name="accentSelectedTrackAlpha">@integer/accent_selected_track_alpha</item>
+        <item name="accentUnselectedTrackAlpha">@integer/accent_unselected_track_alpha</item>
         <item name="android:colorBackground">@color/miuix_surface_dark</item>
         <item name="android:statusBarColor">@color/miuix_surface_dark</item>
         <item name="android:navigationBarColor">@color/miuix_surface_dark</item>
@@ -85,37 +105,46 @@
         <item name="colorOutlineVariant">@color/miuix_outline_variant_dark</item>
         <item name="homeCardStyle">@style/Card</item>
         <item name="materialButtonStyle">@style/MiuixButton</item>
-        <item name="homeCardCornerRadius">18dp</item>
-        <item name="homeCardStrokeWidth">1dp</item>
-        <item name="styleOptionCornerRadius">16dp</item>
-        <item name="appsHeroCornerRadius">24dp</item>
-        <item name="appSearchCornerRadius">20dp</item>
-        <item name="appButtonCornerRadius">12dp</item>
-        <item name="appButtonMinHeight">44dp</item>
+        <item name="homeCardCornerRadius">@dimen/minux_home_card_corner_radius</item>
+        <item name="homeCardStrokeWidth">@dimen/minux_home_card_stroke_width</item>
+        <item name="styleOptionCornerRadius">@dimen/minux_style_option_corner_radius</item>
+        <item name="appsHeroCornerRadius">@dimen/minux_apps_hero_corner_radius</item>
+        <item name="appSearchCornerRadius">@dimen/minux_app_search_corner_radius</item>
+        <item name="appButtonCornerRadius">@dimen/minux_app_button_corner_radius</item>
+        <item name="appButtonMinHeight">@dimen/minux_app_button_min_height</item>
         <item name="appButtonStyle">@style/MiuixButton</item>
         <item name="appCardButtonStyle">@style/CardButton</item>
-        <item name="surfaceCardElevation">0dp</item>
-        <item name="summaryCardElevation">0dp</item>
-        <item name="topBarElevation">0dp</item>
-        <item name="settingsRowRadius">16dp</item>
-        <item name="colorPreviewRadius">12dp</item>
-        <item name="swatchOutline">#55808080</item>
+        <item name="surfaceCardElevation">@dimen/minux_surface_card_elevation</item>
+        <item name="summaryCardElevation">@dimen/minux_summary_card_elevation</item>
+        <item name="topBarElevation">@dimen/minux_top_bar_elevation</item>
+        <item name="settingsRowRadius">@dimen/minux_settings_row_radius</item>
+        <item name="colorPreviewRadius">@dimen/minux_color_preview_radius</item>
+        <item name="swatchOutline">@color/minux_swatch_outline</item>
         <item name="onColorPreview">@android:color/white</item>
         <item name="rippleMaskColor">@android:color/white</item>
-        <item name="settingsRippleOpacity">31</item>
-        <item name="designSwitcherPadding">16dp</item>
-        <item name="designOptionGap">8dp</item>
-        <item name="designOptionMinHeight">64dp</item>
-        <item name="designOptionPadding">12dp</item>
-        <item name="colorPickerHorizontalPadding">24dp</item>
-        <item name="colorPreviewHeight">48dp</item>
-        <item name="colorSwatchSize">32dp</item>
-        <item name="colorSwatchSpacing">8dp</item>
+        <item name="settingsRippleOpacity">@integer/minux_settings_ripple_opacity</item>
+        <item name="designSwitcherPadding">@dimen/minux_design_switcher_padding</item>
+        <item name="designOptionGap">@dimen/minux_design_option_gap</item>
+        <item name="designOptionMinHeight">@dimen/minux_design_option_min_height</item>
+        <item name="designOptionPadding">@dimen/minux_design_option_padding</item>
+        <item name="colorPickerHorizontalPadding">@dimen/minux_color_picker_horizontal_padding</item>
+        <item name="colorPreviewHeight">@dimen/minux_color_preview_height</item>
+        <item name="colorSwatchSize">@dimen/minux_color_swatch_size</item>
+        <item name="colorSwatchSpacing">@dimen/minux_color_swatch_spacing</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
+        <item name="md3DarkSurface">@color/md3_surface_dark</item>
+        <item name="md3DarkSurfaceVariant">@color/md3_surface_variant_dark</item>
+        <item name="md3DarkSurfaceDim">@color/md3_surface_dim_dark</item>
+        <item name="md3DarkSurfaceBright">@color/md3_surface_bright_dark</item>
+        <item name="md3DarkSurfaceContainerLowest">@color/md3_surface_container_lowest_dark</item>
+        <item name="md3DarkSurfaceContainerLow">@color/md3_surface_container_low_dark</item>
+        <item name="md3DarkSurfaceContainer">@color/md3_surface_container_dark</item>
+        <item name="md3DarkSurfaceContainerHigh">@color/md3_surface_container_high_dark</item>
+        <item name="md3DarkSurfaceContainerHighest">@color/md3_surface_container_highest_dark</item>
     </style>
 
     <style name="Theme" parent="Base.AppTheme" />

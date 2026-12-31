@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Project-owned semantic roles. Standard Material/AppCompat roles such as
+         colorSurface, colorControlHighlight and textAppearanceTitleLarge are
+         declared by dependencies, not redeclared here. -->
     <attr name="homeCardStyle" format="reference" />
     <attr name="appColorPrimary" format="reference" />
     <attr name="homeCardCornerRadius" format="dimension" />
@@ -32,4 +35,24 @@
     <attr name="homeStatusReadyForeground" format="color" />
     <attr name="homeStatusErrorBackground" format="color" />
     <attr name="homeStatusErrorForeground" format="color" />
+
+    <!-- Dark MD3 surface inputs, not consumed by Minux. -->
+    <attr name="md3DarkSurface" format="color" />
+    <attr name="md3DarkSurfaceVariant" format="color" />
+    <attr name="md3DarkSurfaceDim" format="color" />
+    <attr name="md3DarkSurfaceBright" format="color" />
+    <attr name="md3DarkSurfaceContainerLowest" format="color" />
+    <attr name="md3DarkSurfaceContainerLow" format="color" />
+    <attr name="md3DarkSurfaceContainer" format="color" />
+    <attr name="md3DarkSurfaceContainerHigh" format="color" />
+    <attr name="md3DarkSurfaceContainerHighest" format="color" />
+
+    <attr name="accentForegroundOnLight" format="color" />
+    <attr name="accentForegroundOnDark" format="color" />
+    <attr name="accentNeutralFallback" format="color" />
+    <attr name="accentForegroundThreshold" format="integer" />
+    <attr name="accentDisabledContentAlpha" format="integer" />
+    <attr name="accentDisabledContainerAlpha" format="integer" />
+    <attr name="accentSelectedTrackAlpha" format="integer" />
+    <attr name="accentUnselectedTrackAlpha" format="integer" />
 </resources>

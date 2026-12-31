@@ -1,24 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Keep defaults available before inflation and preserve each overlay's write set.
+         Reuse values by semantic role, not merely by coincident dimensions. -->
+    <dimen name="minux_home_card_corner_radius">18dp</dimen>
+    <color name="accent_neutral_fallback">#888888</color>
+    <integer name="accent_foreground_threshold">58</integer>
+    <integer name="accent_disabled_content_alpha">97</integer>
+    <integer name="accent_disabled_container_alpha">31</integer>
+    <integer name="accent_selected_track_alpha">138</integer>
+    <integer name="accent_unselected_track_alpha">82</integer>
+    <dimen name="minux_home_card_stroke_width">1dp</dimen>
+    <dimen name="minux_style_option_corner_radius">16dp</dimen>
+    <dimen name="minux_apps_hero_corner_radius">24dp</dimen>
+    <dimen name="minux_app_search_corner_radius">20dp</dimen>
+    <dimen name="minux_app_button_corner_radius">12dp</dimen>
+    <dimen name="minux_app_button_min_height">44dp</dimen>
+    <dimen name="minux_surface_card_elevation">0dp</dimen>
+    <dimen name="minux_summary_card_elevation">0dp</dimen>
+    <dimen name="minux_top_bar_elevation">0dp</dimen>
+    <dimen name="minux_settings_row_radius">16dp</dimen>
+    <dimen name="minux_color_preview_radius">12dp</dimen>
+    <color name="minux_swatch_outline">#55808080</color>
+    <integer name="minux_settings_ripple_opacity">31</integer>
+    <dimen name="minux_design_switcher_padding">16dp</dimen>
+    <dimen name="minux_design_option_gap">8dp</dimen>
+    <dimen name="minux_design_option_min_height">64dp</dimen>
+    <dimen name="minux_design_option_padding">12dp</dimen>
+    <dimen name="minux_color_picker_horizontal_padding">24dp</dimen>
+    <dimen name="minux_color_preview_height">48dp</dimen>
+    <dimen name="minux_color_swatch_size">32dp</dimen>
+    <dimen name="minux_color_swatch_spacing">8dp</dimen>
+    <dimen name="material3_home_card_stroke_width">1dp</dimen>
+    <dimen name="material3_app_button_corner_radius">20dp</dimen>
+    <dimen name="material3_app_button_min_height">48dp</dimen>
+    <dimen name="material3_top_bar_elevation">1dp</dimen>
+    <dimen name="material3_color_preview_radius">16dp</dimen>
+    <integer name="material3_settings_ripple_opacity">26</integer>
+    <dimen name="material3_design_switcher_padding">20dp</dimen>
+    <dimen name="material3_design_option_gap">8dp</dimen>
+    <dimen name="material3_design_option_min_height">72dp</dimen>
+    <dimen name="material3_design_option_padding">16dp</dimen>
+    <dimen name="material3_color_picker_horizontal_padding">24dp</dimen>
+    <dimen name="material3_color_preview_height">56dp</dimen>
+    <dimen name="material3_color_swatch_size">36dp</dimen>
+    <dimen name="material3_color_swatch_spacing">8dp</dimen>
+
     <!-- Shared defaults also cover windows inflated before the style overlay. -->
     <style name="ThemeTokens_Minux_Light">
-        <item name="surfaceCardElevation">0dp</item>
-        <item name="summaryCardElevation">0dp</item>
-        <item name="topBarElevation">0dp</item>
-        <item name="settingsRowRadius">16dp</item>
-        <item name="colorPreviewRadius">12dp</item>
-        <item name="swatchOutline">#55808080</item>
+        <item name="surfaceCardElevation">@dimen/minux_surface_card_elevation</item>
+        <item name="summaryCardElevation">@dimen/minux_summary_card_elevation</item>
+        <item name="topBarElevation">@dimen/minux_top_bar_elevation</item>
+        <item name="settingsRowRadius">@dimen/minux_settings_row_radius</item>
+        <item name="colorPreviewRadius">@dimen/minux_color_preview_radius</item>
+        <item name="swatchOutline">@color/minux_swatch_outline</item>
         <item name="onColorPreview">@android:color/white</item>
         <item name="rippleMaskColor">@android:color/white</item>
-        <item name="settingsRippleOpacity">31</item>
-        <item name="designSwitcherPadding">16dp</item>
-        <item name="designOptionGap">8dp</item>
-        <item name="designOptionMinHeight">64dp</item>
-        <item name="designOptionPadding">12dp</item>
-        <item name="colorPickerHorizontalPadding">24dp</item>
-        <item name="colorPreviewHeight">48dp</item>
-        <item name="colorSwatchSize">32dp</item>
-        <item name="colorSwatchSpacing">8dp</item>
+        <item name="settingsRippleOpacity">@integer/minux_settings_ripple_opacity</item>
+        <item name="designSwitcherPadding">@dimen/minux_design_switcher_padding</item>
+        <item name="designOptionGap">@dimen/minux_design_option_gap</item>
+        <item name="designOptionMinHeight">@dimen/minux_design_option_min_height</item>
+        <item name="designOptionPadding">@dimen/minux_design_option_padding</item>
+        <item name="colorPickerHorizontalPadding">@dimen/minux_color_picker_horizontal_padding</item>
+        <item name="colorPreviewHeight">@dimen/minux_color_preview_height</item>
+        <item name="colorSwatchSize">@dimen/minux_color_swatch_size</item>
+        <item name="colorSwatchSpacing">@dimen/minux_color_swatch_spacing</item>
     </style>
 
     <style name="ThemeTokens_Minux_Dark" parent="ThemeTokens_Minux_Light" />
@@ -30,4 +75,7 @@
         <item>#536DCE</item><item>#2196F3</item><item>#009688</item><item>#4CAF50</item>
         <item>#FF9800</item><item>#F44336</item><item>#E91E63</item><item>#9C27B0</item>
     </array>
+
+    <dimen name="material3_button_icon_gap">12dp</dimen>
+    <dimen name="material3_card_padding">20dp</dimen>
 </resources>

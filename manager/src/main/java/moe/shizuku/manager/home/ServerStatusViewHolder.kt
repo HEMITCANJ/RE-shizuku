@@ -8,6 +8,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.color.MaterialColors
 import moe.shizuku.manager.R
+import moe.shizuku.manager.app.ThemeTokens
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeServerStatusBinding
 import moe.shizuku.manager.model.ServiceStatus
@@ -74,8 +75,7 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
         var foreground = MaterialColors.getColor(itemView, foregroundAttr)
         if (ok && moe.shizuku.manager.app.ThemeHelper.hasCustomThemeColor()) {
             background = moe.shizuku.manager.app.ThemeHelper.getCustomThemeColor()
-            val luminance = (0.299 * android.graphics.Color.red(background) + 0.587 * android.graphics.Color.green(background) + 0.114 * android.graphics.Color.blue(background)) / 255.0
-            foreground = if (luminance > 0.58) android.graphics.Color.BLACK else android.graphics.Color.WHITE
+            foreground = ThemeTokens.foregroundOnCustomAccent(itemView.context, background)
         }
         card?.setCardBackgroundColor(background)
         card?.applyConfiguredOpacity(background)
