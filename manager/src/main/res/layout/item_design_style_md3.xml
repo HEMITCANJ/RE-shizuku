@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="?attr/designOptionGap"
+    android:minHeight="?attr/designOptionMinHeight"
+    android:checkable="true"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/design_option_surface"
+    app:cardCornerRadius="?attr/styleOptionCornerRadius"
+    app:cardElevation="?attr/surfaceCardElevation"
+    app:strokeColor="@color/design_option_md3_outline"
+    app:strokeWidth="?attr/homeCardStrokeWidth"
+    app:checkedIcon="@drawable/ic_design_option_checked_circle"
+    app:checkedIconTint="?attr/colorOnSecondaryContainer"
+    app:checkedIconGravity="TOP_END"
+    app:checkedIconMargin="16dp"
+    app:checkedIconSize="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:paddingStart="?attr/designOptionPadding"
+        android:paddingTop="?attr/designOptionPadding"
+        android:paddingEnd="?attr/designOptionPadding"
+        android:duplicateParentState="true"
+        android:paddingBottom="?attr/designOptionPadding">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:duplicateParentState="true"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/style_option_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:duplicateParentState="true"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@color/design_option_md3_title" />
+
+            <TextView
+                android:id="@+id/style_option_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:duplicateParentState="true"
+                android:textColor="@color/design_option_md3_description" />
+        </LinearLayout>
+
+        <!-- Preserve text width and anchor the single checked drawable after wrapping. -->
+        <Space
+            android:id="@+id/style_option_icon_slot"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

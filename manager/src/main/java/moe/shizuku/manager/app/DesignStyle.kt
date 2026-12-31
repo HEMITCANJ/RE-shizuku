@@ -42,6 +42,24 @@ internal class ThemeTokens(@StyleRes private val light: Int, @StyleRes private v
             }
         }
 
+        fun boolean(context: Context, @AttrRes role: Int, default: Boolean): Boolean {
+            val values = context.obtainStyledAttributes(intArrayOf(role))
+            return try {
+                values.getBoolean(0, default)
+            } finally {
+                values.recycle()
+            }
+        }
+
+        fun resource(context: Context, @AttrRes role: Int): Int {
+            val values = context.obtainStyledAttributes(intArrayOf(role))
+            return try {
+                values.getResourceId(0, 0).also { check(it != 0) { "Missing resource token $role" } }
+            } finally {
+                values.recycle()
+            }
+        }
+
         fun integer(context: Context, @AttrRes role: Int): Int {
             val values = context.obtainStyledAttributes(intArrayOf(role))
             return try {

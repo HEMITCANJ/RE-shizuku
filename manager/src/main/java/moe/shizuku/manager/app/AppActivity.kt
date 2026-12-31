@@ -89,6 +89,7 @@ abstract class AppActivity : MaterialActivity() {
                 )
             }
             is com.google.android.material.button.MaterialButton -> {
+                if (!ThemeTokens.boolean(view.context, R.attr.buttonUsesCustomAccent, true)) return
                 val color = ThemeHelper.getCustomThemeColor()
                 val contentColor = ThemeTokens.foregroundOnCustomAccent(view.context, color)
                 val disabled = intArrayOf(-android.R.attr.state_enabled)

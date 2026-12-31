@@ -14,8 +14,8 @@
     android:focusable="true"
     app:cardBackgroundColor="?colorSurfaceContainerLow"
     app:cardCornerRadius="?attr/homeCardCornerRadius"
-    app:cardElevation="?attr/surfaceCardElevation"
+    app:cardElevation="?attr/homeItemCardElevation"
     app:strokeColor="?colorOutlineVariant"
-    app:strokeWidth="?attr/homeCardStrokeWidth"
+    app:strokeWidth="?attr/homeItemCardStrokeWidth"
     tools:layout_height="100dp"
     tools:layout_margin="24dp" />

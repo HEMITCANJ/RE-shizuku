@@ -12,7 +12,12 @@
     app:cardCornerRadius="?attr/styleOptionCornerRadius"
     app:cardElevation="?attr/surfaceCardElevation"
     app:strokeColor="@color/design_option_outline"
-    app:strokeWidth="?attr/homeCardStrokeWidth">
+    app:strokeWidth="?attr/homeCardStrokeWidth"
+    app:checkedIcon="@drawable/ic_check_24"
+    app:checkedIconTint="?attr/colorPrimary"
+    app:checkedIconGravity="TOP_END"
+    app:checkedIconMargin="?attr/designOptionPadding"
+    app:checkedIconSize="24dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -40,13 +45,11 @@
                 android:textColor="?android:attr/textColorSecondary" />
         </LinearLayout>
 
-        <ImageView
-            android:id="@+id/style_option_indicator"
+        <!-- Preserve text width and anchor the single checked drawable after wrapping. -->
+        <Space
+            android:id="@+id/style_option_icon_slot"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:layout_marginStart="8dp"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_check_24"
-            android:tint="?attr/colorPrimary" />
+            android:layout_marginStart="8dp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

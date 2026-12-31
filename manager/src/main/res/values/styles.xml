@@ -19,6 +19,20 @@
         <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
     </style>
 
+    <style name="ThemeOverlay_QuickActionNoCustomAccent" parent="ThemeOverlay.Material3.Button.TonalButton">
+        <item name="buttonUsesCustomAccent">false</item>
+    </style>
+
+    <style name="MaterialDesign3QuickActionButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="materialThemeOverlay">@style/ThemeOverlay_QuickActionNoCustomAccent</item>
+        <item name="android:minHeight">?attr/appButtonMinHeight</item>
+        <item name="cornerRadius">?attr/appButtonCornerRadius</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="iconPadding">@dimen/material3_button_icon_gap</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+    </style>
+
     <style name="Card">
         <item name="android:duplicateParentState">true</item>
         <item name="android:layout_width">match_parent</item>

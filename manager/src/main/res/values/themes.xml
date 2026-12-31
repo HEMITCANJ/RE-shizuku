@@ -6,6 +6,14 @@
          typography, motion and widget state lists) follow the active parent theme. -->
 
     <style name="Base.AppTheme.Light" parent="Theme.Material3.Light.Shizuku">
+        <item name="settingsRowHorizontalMargin">4dp</item>
+        <item name="settingsRowVerticalMargin">3dp</item>
+        <item name="settingsCategoryUsesRowBackground">true</item>
+        <item name="homeItemCardElevation">@dimen/minux_surface_card_elevation</item>
+        <item name="homeItemCardStrokeWidth">@dimen/minux_home_card_stroke_width</item>
+        <item name="designOptionLayout">@layout/item_design_style</item>
+        <item name="homeQuickActionButtonStyle">@style/MiuixButton</item>
+        <item name="buttonUsesCustomAccent">true</item>
         <item name="accentForegroundOnLight">@android:color/black</item>
         <item name="accentForegroundOnDark">@android:color/white</item>
         <item name="accentNeutralFallback">@color/accent_neutral_fallback</item>
@@ -74,6 +82,14 @@
     <style name="Theme.Light" parent="Base.AppTheme.Light" />
 
     <style name="Base.AppTheme" parent="Theme.Material3.Dark.Shizuku">
+        <item name="settingsRowHorizontalMargin">4dp</item>
+        <item name="settingsRowVerticalMargin">3dp</item>
+        <item name="settingsCategoryUsesRowBackground">true</item>
+        <item name="homeItemCardElevation">@dimen/minux_surface_card_elevation</item>
+        <item name="homeItemCardStrokeWidth">@dimen/minux_home_card_stroke_width</item>
+        <item name="designOptionLayout">@layout/item_design_style</item>
+        <item name="homeQuickActionButtonStyle">@style/MiuixButton</item>
+        <item name="buttonUsesCustomAccent">true</item>
         <item name="accentForegroundOnLight">@android:color/black</item>
         <item name="accentForegroundOnDark">@android:color/white</item>
         <item name="accentNeutralFallback">@color/accent_neutral_fallback</item>

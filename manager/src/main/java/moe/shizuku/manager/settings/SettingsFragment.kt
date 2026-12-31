@@ -347,6 +347,11 @@ class SettingsFragment : PreferenceFragmentCompat() {
         recyclerView.addEdgeSpacing(bottom = 8f, unit = TypedValue.COMPLEX_UNIT_DIP)
         val density = recyclerView.resources.displayMetrics.density
         val radius = ThemeTokens.dimension(recyclerView.context, R.attr.settingsRowRadius)
+        val horizontalMargin = ThemeTokens.dimension(recyclerView.context, R.attr.settingsRowHorizontalMargin).toInt()
+        val verticalMargin = ThemeTokens.dimension(recyclerView.context, R.attr.settingsRowVerticalMargin).toInt()
+        val categoryUsesRowBackground = ThemeTokens.boolean(
+            recyclerView.context, R.attr.settingsCategoryUsesRowBackground, true
+        )
         recyclerView.setPadding(
             recyclerView.paddingLeft + (8f * density).toInt(), recyclerView.paddingTop,
             recyclerView.paddingRight + (8f * density).toInt(), recyclerView.paddingBottom
@@ -371,12 +376,17 @@ class SettingsFragment : PreferenceFragmentCompat() {
                     }
                     val accent = ThemeTokens.color(view.context, com.google.android.material.R.attr.colorPrimary)
                     val opacity = ThemeTokens.integer(view.context, R.attr.settingsRippleOpacity)
-                    view.background = RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, opacity)), shape, mask)
+                    val isCategory = !categoryUsesRowBackground &&
+                        (recyclerView.adapter as? PreferenceGroupAdapter)
+                            ?.getItem(recyclerView.getChildAdapterPosition(view)) is PreferenceCategory
+                    view.background = if (isCategory) null else RippleDrawable(
+                        ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, opacity)), shape, mask
+                    )
                     val params = view.layoutParams as? RecyclerView.LayoutParams ?: return
-                    params.leftMargin = (4f * density).toInt()
-                    params.rightMargin = (4f * density).toInt()
-                    params.topMargin = (3f * density).toInt()
-                    params.bottomMargin = (3f * density).toInt()
+                    params.leftMargin = horizontalMargin
+                    params.rightMargin = horizontalMargin
+                    params.topMargin = verticalMargin
+                    params.bottomMargin = verticalMargin
                     view.layoutParams = params
                 }
             }

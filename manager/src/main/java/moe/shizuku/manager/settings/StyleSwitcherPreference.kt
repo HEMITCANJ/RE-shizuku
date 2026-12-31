@@ -3,6 +3,8 @@ package moe.shizuku.manager.settings
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.graphics.Rect
+import android.graphics.drawable.InsetDrawable
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
@@ -13,6 +15,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.google.android.material.card.MaterialCardView
 import moe.shizuku.manager.R
+import moe.shizuku.manager.app.ThemeTokens
 import moe.shizuku.manager.app.StyleRegistry
 
 class StyleSwitcherPreference(context: Context, attrs: AttributeSet?) : Preference(context, attrs) {
@@ -28,9 +31,10 @@ class StyleSwitcherPreference(context: Context, attrs: AttributeSet?) : Preferen
         val options = holder.findViewById(R.id.style_options) as LinearLayout
         val inflater = LayoutInflater.from(options.context)
         val selected = StyleRegistry.selected()
+        val optionLayout = ThemeTokens.resource(options.context, R.attr.designOptionLayout)
         options.removeAllViews()
         for (style in StyleRegistry.styles) {
-            val card = inflater.inflate(R.layout.item_design_style, options, false) as MaterialCardView
+            val card = inflater.inflate(optionLayout, options, false) as MaterialCardView
             card.layoutParams = LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f).apply {
                 if (options.childCount > 0) marginStart = (8 * context.resources.displayMetrics.density).toInt()
             }
@@ -38,8 +42,25 @@ class StyleSwitcherPreference(context: Context, attrs: AttributeSet?) : Preferen
             card.findViewById<TextView>(R.id.style_option_description).setText(style.description)
             card.isChecked = style == selected
             card.contentDescription = "${context.getString(style.title)}. ${context.getString(style.description)}"
-            card.findViewById<View>(R.id.style_option_indicator).visibility =
-                if (card.isChecked) View.VISIBLE else View.INVISIBLE
+            // MaterialCardView only supports corner gravities. Keep its checked alpha/tint,
+            // but center the drawable on the original end slot, including wrapped text and RTL.
+            val slot = card.findViewById<View>(R.id.style_option_icon_slot)
+            val mark = requireNotNull(card.checkedIcon)
+            card.checkedIcon = object : InsetDrawable(mark, 0) {
+                override fun onBoundsChange(bounds: Rect) {
+                    super.onBoundsChange(bounds)
+                    if (slot.isLaidOut) alignMark()
+                }
+
+                fun alignMark() {
+                    val target = Rect()
+                    slot.getDrawingRect(target)
+                    card.offsetDescendantRectToMyCoords(slot, target)
+                    mark.bounds = target
+                }
+            }.also { icon ->
+                slot.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> icon.alignMark() }
+            }
             card.setOnClickListener {
                 if (StyleRegistry.select(style.id)) context.findActivity()?.recreate()
             }

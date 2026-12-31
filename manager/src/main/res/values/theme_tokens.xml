@@ -68,8 +68,17 @@
 
     <style name="ThemeTokens_Minux_Dark" parent="ThemeTokens_Minux_Light" />
 
-    <style name="ThemeTokens_Material3_Light" parent="ThemeOverlay" />
-    <style name="ThemeTokens_Material3_Dark" parent="ThemeOverlay" />
+    <style name="ThemeTokens_Material3_Components" parent="ThemeOverlay">
+        <item name="settingsRowHorizontalMargin">0dp</item>
+        <item name="settingsRowVerticalMargin">0dp</item>
+        <item name="settingsCategoryUsesRowBackground">false</item>
+        <item name="homeItemCardElevation">0dp</item>
+        <item name="homeItemCardStrokeWidth">0dp</item>
+        <item name="designOptionLayout">@layout/item_design_style_md3</item>
+        <item name="homeQuickActionButtonStyle">@style/MaterialDesign3QuickActionButton</item>
+    </style>
+    <style name="ThemeTokens_Material3_Light" parent="ThemeTokens_Material3_Components" />
+    <style name="ThemeTokens_Material3_Dark" parent="ThemeTokens_Material3_Components" />
 
     <array name="theme_color_presets">
         <item>#536DCE</item><item>#2196F3</item><item>#009688</item><item>#4CAF50</item>

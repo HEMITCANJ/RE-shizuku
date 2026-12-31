@@ -55,4 +55,13 @@
     <attr name="accentDisabledContainerAlpha" format="integer" />
     <attr name="accentSelectedTrackAlpha" format="integer" />
     <attr name="accentUnselectedTrackAlpha" format="integer" />
+
+    <attr name="settingsRowHorizontalMargin" format="dimension" />
+    <attr name="settingsRowVerticalMargin" format="dimension" />
+    <attr name="settingsCategoryUsesRowBackground" format="boolean" />
+    <attr name="homeItemCardElevation" format="dimension" />
+    <attr name="homeItemCardStrokeWidth" format="dimension" />
+    <attr name="designOptionLayout" format="reference" />
+    <attr name="homeQuickActionButtonStyle" format="reference" />
+    <attr name="buttonUsesCustomAccent" format="boolean" />
 </resources>
